@@ -16,7 +16,6 @@ Structure of this repository:
 - scripts: scripts to create dashboard and generate reports
 - tests/integration: workflow integration tests
 
-
 ## Installation
 This repository runs integration and component tests against VIPER components in editable mode, with branch/tag/commit selection per component. The flow is PEP 508–compliant and CI-friendly.
 
