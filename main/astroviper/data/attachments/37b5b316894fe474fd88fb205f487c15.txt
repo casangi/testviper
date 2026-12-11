@@ -1,0 +1,269 @@
+[[38;2;128;05;128m2026-12-11 20:27:08,709[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Number of frequency chunks ... : 2 
+[[38;2;128;05;128m2026-12-11 20:27:08,786[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 2 node tasks, one per frequency chunk of ~1 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): none; each node task writes its whole image chunk as one on-disk chunk per variable (full l/m extent). 
+[[38;2;128;05;128m2026-12-11 20:27:08,913[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 1: 49 samples (43.750% of the samples, 43.750% of the imaging weight) lie beyond the uv grid (|u| < 666.063, |v| < 666.063 wavelengths with the cell 0.000581776 rad, the padded grid (40, 40) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-11 20:27:09,649[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 0: 44 samples (39.286% of the samples, 39.286% of the imaging weight) lie beyond the uv grid (|u| < 666.063, |v| < 666.063 wavelengths with the cell 0.000581776 rad, the padded grid (40, 40) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-11 20:27:10,319[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m 93 of 224 samples (41.518%), 41.518% of the imaging weight, lie beyond the uv grid and were left out of the image and the point spread function: a smaller cell keeps them (see the report). 
+[[38;2;128;05;128m2026-12-11 20:27:10,328[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 1.614  (99.6%)
+    create empty image xds        0.001  (0%)
+    write empty image to disk     0.020  (1%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty data vars on disk    0.020  (1%)
+    open processing set           0.031  (2%)
+    interpolate data coords       0.000  (0%)
+    input preflight               0.004  (0%)
+    add lazy input data           0.000  (0%)
+    create map/reduce graph       0.000  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.002  (0%)
+    compute dask graph            1.526  (95%)
+    write find_continuum first round    0.000  (0%)
+    drain find_continuum moments    0.000  (0%)
+    consolidate metadata          0.007  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      1.621
+ sum of phases above           1.614  (99.6% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-11 20:27:10,336[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m AstroVIPER node-task timing over the 2 frequency chunks (seconds)
+                                                                         mean  median   max  total
+phase                                        step                                                 
+PREPARATION (once per chunk)                 phase total                0.022   0.022 0.022  0.044
+                                             imaging weights            0.001   0.001 0.001  0.002
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             vis mask                   0.000   0.000 0.000  0.001
+                                             uv-sampling grid (PSF)     0.002   0.002 0.002  0.004
+                                             fft normalize (PSF)        0.002   0.002 0.002  0.004
+                                             primary beam               0.001   0.001 0.002  0.003
+                                             pol transform              0.002   0.002 0.002  0.003
+                                             psf gaussian fit           0.013   0.013 0.014  0.026
+                                             (unaccounted)              0.001   0.001 0.001  0.002
+RESIDUAL UPDATE (summed over imaging cycles) phase total                0.068   0.068 0.069  0.135
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             pol transform              0.032   0.032 0.033  0.065
+                                             degrid (model->vis)        0.004   0.004 0.004  0.008
+                                             fft (degrid)               0.006   0.006 0.006  0.011
+                                             residual vis (obs-model)   0.002   0.002 0.002  0.004
+                                             vis mask                   0.002   0.002 0.002  0.003
+                                             uv-sampling grid           0.000   0.000 0.000  0.000
+                                             vis grid (vis->image)      0.009   0.009 0.009  0.018
+                                             fft (grid)                 0.009   0.009 0.009  0.018
+                                             (unaccounted)              0.004   0.004 0.004  0.008
+AUTO MASK (summed over residual updates)     phase total                0.000   0.000 0.000  0.000
+STOP TEST (summed over residual updates)     phase total                0.002   0.002 0.002  0.004
+MODEL UPDATE (summed over imaging cycles)    phase total                0.010   0.010 0.010  0.020
+                                             cycle control              0.000   0.000 0.000  0.000
+                                             make mask                  0.001   0.001 0.001  0.003
+                                             deconvolve                 0.005   0.005 0.005  0.009
+                                             convergence / merge        0.000   0.000 0.000  0.000
+                                             (unaccounted)              0.003   0.003 0.004  0.007
+RESTORE                                      phase total                0.000   0.000 0.000  0.000
+PRIMARY-BEAM CORRECTION                      phase total                0.000   0.000 0.000  0.000
+NODE I/O                                     phase total                0.013   0.013 0.013  0.027
+                                             make empty image           0.002   0.002 0.002  0.004
+                                             load visibilities          0.002   0.002 0.002  0.004
+                                             channel loop bookkeeping   0.003   0.003 0.003  0.005
+                                             image statistics           0.005   0.005 0.005  0.009
+                                             find_continuum first round 0.000   0.000 0.000  0.000
+                                             write image                0.002   0.002 0.002  0.004
+TASK TOTAL                                   T_image_cube_task          0.125   0.125 0.127  0.251
+                                             (outside the phases)       0.010   0.010 0.010  0.020 
+[[38;2;128;05;128m2026-12-11 20:27:10,415[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   parallelism p              : 1 worker slots (recorded; 1 host, 1 reconstructed lanes) 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   T_ideal = W / p            :      0.3 s (W = Σ Δτ_i = 0.3 s over 2 map + 1 reduce tasks) 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   task-window makespan       :      0.9 s (+0.6 s ramp/gaps/tail, 29.1% busy inside window) 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   T_compute (map+reduce)     :      1.5 s = 0.0 s PRE first task (pre-map: worker imports + graph submit) + 0.9 s task window + 0.7 s POST (post-map: reduce residue + gather/save)   [anchors: measured] 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   application total          :      1.6 s = 0.1 s driver setup + 1.5 s compute + 0.0 s finalize (entire distributed application call) 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   E map-reduce               :     17.3 %   [= (W / p) / (t_3 - t_1)] 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   E end-to-end               :     16.4 %   [= (W / p) / (t_3 - t_0)] 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   ramp to 95% busy           :      0.0 s 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   straggler tail (p95->last) :      0.0 s 
+[[38;2;128;05;128m2026-12-11 20:27:10,416[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m   reduce nodes (measured)    : 1 calls,      0.0 s busy, window 1.5-1.5 s, 0% of reduce busy inside the map window 
+[[38;2;128;05;128m2026-12-11 20:27:10,895[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m plot_cluster_resource_usage: no resource series recorded (monitoring off or psutil missing); skipping. 
+[[38;2;128;05;128m2026-12-11 20:27:10,896[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m plot_core_resource_usage: no resource series recorded (monitoring off or psutil missing); skipping. 
+[[38;2;128;05;128m2026-12-11 20:27:10,896[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m No 'cpu_percent' series recorded (monitoring off, psutil missing, or counter unavailable on this platform). 
+[[38;2;128;05;128m2026-12-11 20:27:10,896[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m No 'memory_rss_bytes' series recorded (monitoring off, psutil missing, or counter unavailable on this platform). 
+[[38;2;128;05;128m2026-12-11 20:27:10,896[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m No 'read_chars' series recorded (monitoring off, psutil missing, or counter unavailable on this platform). 
+[[38;2;128;05;128m2026-12-11 20:27:11,120[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m moments: read budget 2.34 GiB per task (target 80% of 3.9 GiB per thread, baseline 0.78 GiB) 
+[[38;2;128;05;128m2026-12-11 20:27:11,121[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Moments parallel chunks: l=1, m=1 -> 1 node tasks (on-disk chunks {'l': 32, 'm': 32}) 
+[[38;2;128;05;128m2026-12-11 20:27:12,366[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ moments timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 1.257  (100.0%)
+    open input image              0.010  (1%)
+    determine chunks + parallel coords    0.002  (0%)
+    create empty image xds        0.004  (0%)
+    write empty image to disk     0.023  (2%)
+    create empty data vars on disk    0.007  (1%)
+    interpolate data coords       0.000  (0%)
+    create map graph              0.000  (0%)
+    generate dask graph           0.000  (0%)
+    get compute resources         0.000  (0%)
+    compute dask graph            1.205  (96%)
+    consolidate metadata          0.005  (0%)
+    write FITS images             0.000  (0%)
+    collect node task timing      0.001  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      1.257
+ sum of phases above           1.257  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-11 20:27:12,368[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m moments node-task timing over the 1 chunks (seconds)
+                mean  median   max  total
+node task step                           
+T_load         0.018   0.018 0.018  0.018
+T_moments      0.003   0.003 0.003  0.003
+T_stream_read  0.000   0.000 0.000  0.000
+T_accumulate   0.003   0.003 0.003  0.003
+T_write        0.000   0.000 0.000  0.000
+T_moments_task 0.631   0.631 0.631  0.631 
+[[38;2;128;05;128m2026-12-11 20:27:12,546[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m moments: read budget 2.34 GiB per task (target 80% of 3.9 GiB per thread, baseline 0.78 GiB) 
+[[38;2;128;05;128m2026-12-11 20:27:12,547[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Moments parallel chunks: l=1, m=1 -> 1 node tasks (on-disk chunks {'l': 32, 'm': 32}) 
+[[38;2;128;05;128m2026-12-11 20:27:13,771[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ moments timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 1.236  (100.0%)
+    open input image              0.010  (1%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty image xds        0.003  (0%)
+    write empty image to disk     0.020  (2%)
+    create empty data vars on disk    0.007  (1%)
+    interpolate data coords       0.000  (0%)
+    create map graph              0.000  (0%)
+    generate dask graph           0.000  (0%)
+    get compute resources         0.000  (0%)
+    compute dask graph            1.188  (96%)
+    consolidate metadata          0.005  (0%)
+    write FITS images             0.000  (0%)
+    collect node task timing      0.001  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      1.236
+ sum of phases above           1.236  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-11 20:27:13,773[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m moments node-task timing over the 1 chunks (seconds)
+                mean  median   max  total
+node task step                           
+T_load         0.010   0.010 0.010  0.010
+T_moments      0.003   0.003 0.003  0.003
+T_stream_read  0.000   0.000 0.000  0.000
+T_accumulate   0.003   0.003 0.003  0.003
+T_write        0.000   0.000 0.000  0.000
+T_moments_task 0.612   0.612 0.612  0.612 
+[[38;2;128;05;128m2026-12-11 20:27:13,949[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m moments: read budget 2.34 GiB per task (target 80% of 3.9 GiB per thread, baseline 0.78 GiB) 
+[[38;2;128;05;128m2026-12-11 20:27:13,950[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Moments parallel chunks: l=1, m=1 -> 1 node tasks (on-disk chunks {'l': 32, 'm': 32}) 
+[[38;2;128;05;128m2026-12-11 20:27:15,174[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ moments timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 1.237  (100.0%)
+    open input image              0.011  (1%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty image xds        0.003  (0%)
+    write empty image to disk     0.020  (2%)
+    create empty data vars on disk    0.007  (1%)
+    interpolate data coords       0.000  (0%)
+    create map graph              0.000  (0%)
+    generate dask graph           0.000  (0%)
+    get compute resources         0.000  (0%)
+    compute dask graph            1.186  (96%)
+    consolidate metadata          0.006  (0%)
+    write FITS images             0.000  (0%)
+    collect node task timing      0.001  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      1.237
+ sum of phases above           1.237  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-11 20:27:15,176[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m moments node-task timing over the 1 chunks (seconds)
+                mean  median   max  total
+node task step                           
+T_load         0.011   0.011 0.011  0.011
+T_moments      0.003   0.003 0.003  0.003
+T_stream_read  0.000   0.000 0.000  0.000
+T_accumulate   0.003   0.003 0.003  0.003
+T_write        0.000   0.000 0.000  0.000
+T_moments_task 0.607   0.607 0.607  0.607 
+[[38;2;128;05;128m2026-12-11 20:27:16,466[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Report written to /tmp/pytest-of-runner/pytest-3/test_report_of_a_run_that_leav0/coarse_report.html in 6.1 s 
+[[38;2;128;05;128m2026-12-11 20:27:16,496[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Number of frequency chunks ... : 2 
+[[38;2;128;05;128m2026-12-11 20:27:16,572[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 2 node tasks, one per frequency chunk of ~1 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): none; each node task writes its whole image chunk as one on-disk chunk per variable (full l/m extent). 
+[[38;2;128;05;128m2026-12-11 20:27:16,702[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 0: 44 samples lie beyond the uv grid (|u| < 666.063, |v| < 666.063 wavelengths with the cell 0.000581776 rad, the padded grid (40, 40) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-11 20:27:17,438[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 1: 49 samples lie beyond the uv grid (|u| < 666.063, |v| < 666.063 wavelengths with the cell 0.000581776 rad, the padded grid (40, 40) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-11 20:27:18,046[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 1.547  (99.7%)
+    create empty image xds        0.001  (0%)
+    write empty image to disk     0.020  (1%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty data vars on disk    0.016  (1%)
+    open processing set           0.035  (2%)
+    interpolate data coords       0.000  (0%)
+    input preflight               0.004  (0%)
+    add lazy input data           0.000  (0%)
+    create map/reduce graph       0.000  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.002  (0%)
+    compute dask graph            1.461  (94%)
+    write find_continuum first round    0.000  (0%)
+    drain find_continuum moments    0.000  (0%)
+    consolidate metadata          0.007  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      1.552
+ sum of phases above           1.547  (99.7% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-11 20:27:18,055[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m AstroVIPER node-task timing over the 2 frequency chunks (seconds)
+                                                                         mean  median   max  total
+phase                                        step                                                 
+PREPARATION (once per chunk)                 phase total                0.022   0.022 0.023  0.044
+                                             imaging weights            0.001   0.001 0.001  0.002
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             vis mask                   0.000   0.000 0.000  0.001
+                                             uv-sampling grid (PSF)     0.002   0.002 0.002  0.003
+                                             fft normalize (PSF)        0.002   0.002 0.002  0.003
+                                             primary beam               0.001   0.001 0.001  0.003
+                                             pol transform              0.002   0.002 0.002  0.003
+                                             psf gaussian fit           0.013   0.013 0.014  0.027
+                                             (unaccounted)              0.001   0.001 0.001  0.002
+RESIDUAL UPDATE (summed over imaging cycles) phase total                0.069   0.069 0.071  0.138
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             pol transform              0.034   0.034 0.035  0.068
+                                             degrid (model->vis)        0.004   0.004 0.004  0.008
+                                             fft (degrid)               0.005   0.005 0.006  0.011
+                                             residual vis (obs-model)   0.002   0.002 0.002  0.004
+                                             vis mask                   0.002   0.002 0.002  0.003
+                                             uv-sampling grid           0.000   0.000 0.000  0.000
+                                             vis grid (vis->image)      0.009   0.009 0.009  0.017
+                                             fft (grid)                 0.008   0.008 0.009  0.017
+                                             (unaccounted)              0.005   0.005 0.005  0.010
+AUTO MASK (summed over residual updates)     phase total                0.000   0.000 0.000  0.000
+STOP TEST (summed over residual updates)     phase total                0.002   0.002 0.003  0.005
+MODEL UPDATE (summed over imaging cycles)    phase total                0.010   0.010 0.011  0.020
+                                             cycle control              0.000   0.000 0.000  0.000
+                                             make mask                  0.001   0.001 0.002  0.003
+                                             deconvolve                 0.004   0.004 0.005  0.009
+                                             convergence / merge        0.000   0.000 0.000  0.001
+                                             (unaccounted)              0.004   0.004 0.004  0.008
+RESTORE                                      phase total                0.000   0.000 0.000  0.000
+PRIMARY-BEAM CORRECTION                      phase total                0.000   0.000 0.000  0.000
+NODE I/O                                     phase total                0.013   0.013 0.013  0.026
+                                             make empty image           0.002   0.002 0.002  0.004
+                                             load visibilities          0.002   0.002 0.002  0.004
+                                             channel loop bookkeeping   0.003   0.003 0.003  0.006
+                                             image statistics           0.004   0.004 0.004  0.009
+                                             find_continuum first round 0.000   0.000 0.000  0.000
+                                             write image                0.002   0.002 0.002  0.004
+TASK TOTAL                                   T_image_cube_task          0.128   0.128 0.130  0.257
+                                             (outside the phases)       0.011   0.011 0.012  0.023 

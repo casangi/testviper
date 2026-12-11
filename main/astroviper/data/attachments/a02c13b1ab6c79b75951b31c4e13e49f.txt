@@ -1,0 +1,47 @@
+INFO     toolviper:logger.py:78 moments: read budget 2.34 GiB per task (target 80% of 3.9 GiB per thread, baseline 0.78 GiB)
+INFO     toolviper:logger.py:78 Moments parallel chunks: l=3, m=2 -> 6 node tasks (on-disk chunks {'l': 6, 'm': 7})
+INFO     toolviper:logger.py:78 ================================================================
+ moments timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 5.876  (100.0%)
+    open input image              0.007  (0%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty image xds        0.003  (0%)
+    write empty image to disk     0.018  (0%)
+    create empty data vars on disk    0.009  (0%)
+    interpolate data coords       0.000  (0%)
+    create map graph              0.000  (0%)
+    generate dask graph           0.002  (0%)
+    get compute resources         0.000  (0%)
+    compute dask graph            5.823  (99%)
+    consolidate metadata          0.006  (0%)
+    write FITS images             0.000  (0%)
+    collect node task timing      0.007  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      5.876
+ sum of phases above           5.876  (100.0% of total accounted)
+================================================================
+INFO     toolviper:logger.py:78 moments node-task timing over the 6 chunks (seconds)
+                mean  median   max  total
+node task step                           
+T_load         0.008   0.008 0.009  0.050
+T_moments      0.003   0.003 0.004  0.021
+T_stream_read  0.000   0.000 0.000  0.002
+T_accumulate   0.003   0.003 0.003  0.018
+T_write        0.000   0.000 0.001  0.003
+T_moments_task 0.482   0.488 0.495  2.891
+INFO     toolviper:logger.py:78   parallelism p              : 1 worker slots (recorded; 1 host, 1 reconstructed lanes)
+INFO     toolviper:logger.py:78   T_ideal = W / p            :      2.9 s (W = Σ Δτ_i = 2.9 s over 6 map + 0 reduce tasks)
+INFO     toolviper:logger.py:78   task-window makespan       :      5.3 s (+2.4 s ramp/gaps/tail, 54.2% busy inside window)
+INFO     toolviper:logger.py:78   T_compute (map+reduce)     :      5.8 s = 0.0 s PRE first task (pre-map: worker imports + graph submit) + 5.3 s task window + 0.5 s POST (post-map: reduce residue + gather/save)   [anchors: measured]
+INFO     toolviper:logger.py:78   application total          :      5.9 s = 0.0 s driver setup + 5.8 s compute + 0.0 s finalize (entire distributed application call)
+INFO     toolviper:logger.py:78   E map-reduce               :     49.7 %   [= (W / p) / (t_3 - t_1)]
+INFO     toolviper:logger.py:78   E end-to-end               :     49.3 %   [= (W / p) / (t_3 - t_0)]
+INFO     toolviper:logger.py:78   ramp to 95% busy           :      0.0 s
+INFO     toolviper:logger.py:78   straggler tail (p95->last) :      0.2 s
+INFO     toolviper:logger.py:78 plot_cluster_resource_usage: I/O
+    read: 0.000115 GiB in all; 1.97e-05 GiB/s while >= 95 % of peak tasks run (0-6 s); largest 0.02 s bin there 4.03e-05 GiB/s
+    write: 3.9e-06 GiB in all; 6.7e-07 GiB/s while >= 95 % of peak tasks run (0-6 s); largest 0.02 s bin there 1.42e-06 GiB/s
+INFO     toolviper:logger.py:78 Report written to /tmp/pytest-of-runner/pytest-3/test_html_report_of_a_monitore0/tiled_report.html in 2.4 s
