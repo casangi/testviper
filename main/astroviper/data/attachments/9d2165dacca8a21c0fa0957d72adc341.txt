@@ -1,0 +1,105 @@
+INFO     client:logger.py:78 simulate_processing_set: 4 times x 28 baselines x 3 channels x 2 polarizations in 1 x 2 chunks.
+INFO     client:logger.py:78 ================================================================
+ simulate_processing_set timing
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 1.208  (100.0%)
+    build coordinates + MSv4 metadata    0.005  (0%)
+    determine chunks + parallel coords    0.000  (0%)
+    create empty MSv4 on disk     0.195  (16%)
+    interpolate data coords       0.000  (0%)
+    create map/reduce graph       0.000  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.002  (0%)
+    compute dask graph            0.939  (78%)
+    consolidate metadata + schema check    0.066  (5%)
+
+----------------------------------------------------------------
+ TOTAL (T_total)               1.208
+ sum of phases above           1.208  (100.0% of total accounted)
+================================================================
+INFO     client:logger.py:78 simulate_processing_set node-task timing over the 2 (time, frequency) chunks (seconds)
+                 mean  median   max  total
+node task step                            
+T_uvw           0.016   0.016 0.019  0.033
+T_beams         0.000   0.000 0.000  0.000
+T_visibilities  0.001   0.001 0.002  0.003
+T_noise         0.000   0.000 0.000  0.000
+T_write         0.234   0.234 0.464  0.468
+T_simulate_task 0.253   0.253 0.479  0.506
+INFO     client:logger.py:78 Number of frequency chunks ... : 3
+INFO     client:logger.py:78 Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 3 node tasks, one per frequency chunk of ~2 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): {'frequency': 1, 'l': 32, 'm': 32}; each node task writes every finished on-disk frequency chunk as soon as its channels are imaged, split along the listed dimensions (unlisted dimensions stay unchunked).
+WARNING  client:logger.py:78 node task 2: 19 samples lie beyond the uv grid (|u| < 2288.25, |v| < 2288.25 wavelengths with the cell 0.000193925 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them.
+ERROR    client:logger.py:78 [[38;2;220;20;60merror[0m]: node task 2 on runnervm5g69j: find_continuum first round FAILED for channels [4, 5) of /tmp/pytest-of-runner/pytest-3/test_find_continuum_first_roun5/cube.img.zarr; skipping them and continuing the run. Error: OSError(5, 'Input/output error')
+WARNING  client:logger.py:78 node task 1: 3 samples lie beyond the uv grid (|u| < 2288.25, |v| < 2288.25 wavelengths with the cell 0.000193925 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them.
+WARNING  client:logger.py:78 The imager's moments of channels [3, 6] are incomplete (1 channels missing): find_continuum computes them.
+WARNING  client:logger.py:78 The find_continuum first round was not made: a chunk of the cube or its first round could not be written.
+INFO     client:logger.py:78 ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 2.187  (99.9%)
+    create empty image xds        0.002  (0%)
+    write empty image to disk     0.035  (2%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty data vars on disk    0.041  (2%)
+    open processing set           0.093  (4%)
+    interpolate data coords       0.001  (0%)
+    input preflight               0.020  (1%)
+    add lazy input data           0.000  (0%)
+    create map/reduce graph       0.001  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.005  (0%)
+    compute dask graph            1.941  (89%)
+    write find_continuum first round    0.028  (1%)
+    drain find_continuum moments    0.009  (0%)
+    consolidate metadata          0.009  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      2.190
+ sum of phases above           2.187  (99.9% of total accounted)
+================================================================
+INFO     client:logger.py:78 AstroVIPER node-task timing over the 3 frequency chunks (seconds)
+                                                                         mean  median   max  total
+phase                                        step                                                 
+PREPARATION (once per chunk)                 phase total                0.581   0.302 1.211  1.744
+                                             imaging weights            0.003   0.003 0.003  0.008
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             vis mask                   0.001   0.001 0.001  0.003
+                                             uv-sampling grid (PSF)     0.013   0.013 0.013  0.038
+                                             fft normalize (PSF)        0.026   0.020 0.042  0.077
+                                             primary beam               0.021   0.022 0.025  0.064
+                                             pol transform              0.011   0.011 0.011  0.032
+                                             psf gaussian fit           0.498   0.227 1.119  1.493
+                                             (unaccounted)              0.010   0.007 0.016  0.029
+RESIDUAL UPDATE (summed over imaging cycles) phase total                0.063   0.061 0.069  0.189
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             pol transform              0.034   0.035 0.037  0.102
+                                             degrid (model->vis)        0.000   0.000 0.000  0.000
+                                             fft (degrid)               0.000   0.000 0.000  0.000
+                                             residual vis (obs-model)   0.000   0.000 0.000  0.000
+                                             vis mask                   0.001   0.001 0.001  0.004
+                                             uv-sampling grid           0.000   0.000 0.000  0.000
+                                             vis grid (vis->image)      0.013   0.013 0.017  0.038
+                                             fft (grid)                 0.011   0.011 0.012  0.032
+                                             (unaccounted)              0.004   0.002 0.008  0.013
+AUTO MASK (summed over residual updates)     phase total                0.000   0.000 0.000  0.000
+STOP TEST (summed over residual updates)     phase total                0.001   0.001 0.001  0.003
+MODEL UPDATE (summed over imaging cycles)    phase total                0.000   0.000 0.000  0.000
+                                             cycle control              0.000   0.000 0.000  0.000
+                                             convergence / merge        0.000   0.000 0.000  0.000
+                                             (unaccounted)              0.000   0.000 0.000  0.000
+RESTORE                                      phase total                0.000   0.000 0.000  0.000
+PRIMARY-BEAM CORRECTION                      phase total                0.000   0.000 0.000  0.000
+NODE I/O                                     phase total                0.277   0.181 0.539  0.832
+                                             make empty image           0.003   0.003 0.003  0.008
+                                             load visibilities          0.024   0.029 0.034  0.071
+                                             channel loop bookkeeping   0.012   0.012 0.015  0.037
+                                             image statistics           0.007   0.008 0.008  0.022
+                                             find_continuum first round 0.223   0.125 0.481  0.670
+                                             write image                0.008   0.007 0.014  0.024
+TASK TOTAL                                   T_image_cube_task          0.946   0.930 1.472  2.839
+                                             (outside the phases)       0.024   0.023 0.027  0.071
