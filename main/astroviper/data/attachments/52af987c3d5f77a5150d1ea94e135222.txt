@@ -1,0 +1,165 @@
+[[38;2;128;05;128m2026-12-12 03:37:56,074[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m Number of frequency chunks ... : 5 
+[[38;2;128;05;128m2026-12-12 03:37:56,180[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 5 node tasks, one per frequency chunk of ~1 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): none; each node task writes its whole image chunk as one on-disk chunk per variable (full l/m extent). 
+[[38;2;128;05;128m2026-12-12 03:38:10,159[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 14.079  (99.9%)
+    create empty image xds        0.001  (0%)
+    write empty image to disk     0.026  (0%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty data vars on disk    0.023  (0%)
+    open processing set           0.051  (0%)
+    interpolate data coords       0.000  (0%)
+    input preflight               0.006  (0%)
+    add lazy input data           0.000  (0%)
+    create map/reduce graph       0.001  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.006  (0%)
+    compute dask graph           13.957  (99%)
+    write find_continuum first round    0.000  (0%)
+    drain find_continuum moments    0.000  (0%)
+    consolidate metadata          0.008  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)     14.087
+ sum of phases above          14.079  (99.9% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-12 03:38:10,168[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m AstroVIPER node-task timing over the 5 frequency chunks (seconds)
+                                                                         mean  median   max  total
+phase                                        step                                                 
+PREPARATION (once per chunk)                 phase total                0.059   0.059 0.059  0.294
+                                             imaging weights            0.005   0.005 0.005  0.023
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             vis mask                   0.000   0.000 0.000  0.002
+                                             uv-sampling grid (PSF)     0.028   0.028 0.028  0.141
+                                             fft normalize (PSF)        0.004   0.004 0.005  0.022
+                                             primary beam               0.002   0.002 0.002  0.011
+                                             pol transform              0.002   0.002 0.002  0.010
+                                             psf gaussian fit           0.016   0.016 0.016  0.078
+                                             (unaccounted)              0.001   0.001 0.001  0.007
+RESIDUAL UPDATE (summed over imaging cycles) phase total                0.462   0.459 0.478  2.312
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             pol transform              0.055   0.053 0.060  0.273
+                                             degrid (model->vis)        0.048   0.048 0.048  0.241
+                                             fft (degrid)               0.025   0.025 0.026  0.127
+                                             residual vis (obs-model)   0.004   0.004 0.004  0.021
+                                             vis mask                   0.003   0.003 0.003  0.014
+                                             uv-sampling grid           0.000   0.000 0.000  0.000
+                                             vis grid (vis->image)      0.289   0.289 0.291  1.447
+                                             fft (grid)                 0.028   0.027 0.030  0.138
+                                             (unaccounted)              0.010   0.009 0.016  0.052
+AUTO MASK (summed over residual updates)     phase total                0.000   0.000 0.000  0.000
+STOP TEST (summed over residual updates)     phase total                0.030   0.028 0.041  0.150
+MODEL UPDATE (summed over imaging cycles)    phase total                1.731   1.727 1.792  8.656
+                                             cycle control              0.000   0.000 0.000  0.001
+                                             make mask                  0.002   0.002 0.002  0.010
+                                             deconvolve                 1.721   1.716 1.782  8.605
+                                             convergence / merge        0.000   0.000 0.000  0.002
+                                             (unaccounted)              0.008   0.008 0.008  0.038
+RESTORE                                      phase total                0.003   0.003 0.003  0.015
+PRIMARY-BEAM CORRECTION                      phase total                0.000   0.000 0.000  0.000
+NODE I/O                                     phase total                0.175   0.173 0.185  0.875
+                                             make empty image           0.002   0.002 0.002  0.011
+                                             load visibilities          0.103   0.103 0.106  0.513
+                                             channel loop bookkeeping   0.004   0.004 0.004  0.020
+                                             image statistics           0.015   0.015 0.016  0.077
+                                             find_continuum first round 0.000   0.000 0.000  0.000
+                                             write image                0.051   0.049 0.060  0.254
+TASK TOTAL                                   T_image_cube_task          2.473   2.456 2.540 12.364
+                                             (outside the phases)       0.012   0.012 0.013  0.062 
+multi_cycle_t1_c5_double channel 0 SKY_MODEL relative difference: 1.7792073304532582e-14
+multi_cycle_t1_c5_double channel 0 SKY_RESIDUAL relative difference: 1.3623903479173993e-12
+multi_cycle_t1_c5_double channel 0 PRIMARY_BEAM relative difference: 3.3306690738754696e-16
+multi_cycle_t1_c5_double channel 0 SKY_RESTORED relative difference: 5.128264647316399e-11
+multi_cycle_t1_c5_double channel 0 MASK relative difference: 0.0
+multi_cycle_t1_c5_double channel 1 SKY_MODEL relative difference: 8.244917763971616e-15
+multi_cycle_t1_c5_double channel 1 SKY_RESIDUAL relative difference: 9.962861057004223e-13
+multi_cycle_t1_c5_double channel 1 PRIMARY_BEAM relative difference: 3.885780586188048e-16
+multi_cycle_t1_c5_double channel 1 SKY_RESTORED relative difference: 1.2789570610242092e-10
+multi_cycle_t1_c5_double channel 1 MASK relative difference: 0.0
+multi_cycle_t1_c5_double channel 2 SKY_MODEL relative difference: 1.5486786709315968e-14
+multi_cycle_t1_c5_double channel 2 SKY_RESIDUAL relative difference: 1.1829504870972604e-12
+multi_cycle_t1_c5_double channel 2 PRIMARY_BEAM relative difference: 6.661338147750939e-16
+multi_cycle_t1_c5_double channel 2 SKY_RESTORED relative difference: 2.369770041077427e-10
+multi_cycle_t1_c5_double channel 2 MASK relative difference: 0.0
+multi_cycle_t1_c5_double channel 3 SKY_MODEL relative difference: 1.7295418417094036e-14
+multi_cycle_t1_c5_double channel 3 SKY_RESIDUAL relative difference: 8.65358119670189e-13
+multi_cycle_t1_c5_double channel 3 PRIMARY_BEAM relative difference: 5.551115123125783e-16
+multi_cycle_t1_c5_double channel 3 SKY_RESTORED relative difference: 1.2050295214401193e-10
+multi_cycle_t1_c5_double channel 3 MASK relative difference: 0.0
+multi_cycle_t1_c5_double channel 4 SKY_MODEL relative difference: 1.1341907301329448e-14
+multi_cycle_t1_c5_double channel 4 SKY_RESIDUAL relative difference: 1.1486060964454783e-12
+multi_cycle_t1_c5_double channel 4 PRIMARY_BEAM relative difference: 5.551115123125783e-16
+multi_cycle_t1_c5_double channel 4 SKY_RESTORED relative difference: 7.812574346390594e-11
+multi_cycle_t1_c5_double channel 4 MASK relative difference: 0.0
+                                                   0  ...                  4
+T_prep                                      0.059204  ...           0.058125
+T_prep_weights                              0.004651  ...            0.00445
+T_prep_make_point_spread_function           0.033717  ...            0.03326
+T_prep_primary_beam                           0.0022  ...           0.002095
+T_prep_transform_pol                        0.002046  ...           0.002042
+T_prep_psf_fit                              0.015619  ...           0.015367
+T_prep_gcf                                  0.000005  ...           0.000005
+T_prep_vis_mask                             0.000392  ...           0.000417
+T_prep_uv_sampling_grid                      0.02838  ...           0.028206
+T_prep_fft_norm                              0.00461  ...           0.004296
+T_residual_update                           0.460157  ...           0.457791
+T_auto_mask                                      0.0  ...                0.0
+T_stop_test                                 0.027782  ...           0.040954
+T_model_update                              1.698364  ...            1.69645
+T_cycle_control                             0.000285  ...           0.000288
+T_convergence                               0.000443  ...            0.00043
+T_gcf                                       0.000029  ...            0.00003
+T_degrid                                    0.048291  ...           0.048131
+T_fft_degrid                                 0.02551  ...           0.025666
+T_residual_vis                              0.004115  ...           0.004123
+T_grid                                      0.295183  ...           0.294211
+T_fft_grid                                  0.026954  ...           0.026537
+T_transform_pol                             0.053623  ...           0.052671
+T_vis_mask                                  0.002857  ...           0.002809
+T_uv_sampling_grid                               0.0  ...                0.0
+T_vis_grid                                  0.289701  ...           0.288877
+T_make_mask                                 0.001915  ...           0.001963
+T_deconvolve                                1.688102  ...           1.686271
+T_restore                                   0.003086  ...            0.00308
+T_correct_sky_by_primary_beam                    0.0  ...                0.0
+task_id                                            0  ...                  4
+n_channels                                         1  ...                  1
+n_cycles                                           4  ...                  4
+n_cycles_total                                     4  ...                  4
+T_channel_bookkeeping                       0.004235  ...           0.003996
+T_make_empty_image                          0.002013  ...           0.001991
+T_load                                       0.10291  ...           0.101836
+T_image_statistics                          0.015459  ...           0.015185
+T_find_continuum_first_round                     0.0  ...                0.0
+T_write                                     0.059976  ...           0.048232
+T_image_cube_task                           2.445647  ...           2.439996
+start_unixtime                     1797046681.836684  ...  1797046687.384918
+hostname                              ip-10-0-143-42  ...     ip-10-0-143-42
+process_pid                                    55704  ...              55704
+thread_native_id                               55704  ...              55704
+worker_name                                     None  ...               None
+
+[46 rows x 5 columns]
+0    1.688102
+1    1.716341
+2    1.781585
+3    1.732489
+4    1.686271
+Name: T_deconvolve, dtype: float64
+0    0.460157
+1    0.458048
+2    0.477567
+3    0.458876
+4    0.457791
+Name: T_residual_update, dtype: float64
+0    2.445647
+1    2.455529
+2    2.539587
+3    2.483651
+4    2.439996
+Name: T_image_cube_task, dtype: float64
