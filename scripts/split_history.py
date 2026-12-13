@@ -1,12 +1,11 @@
 import argparse
-from collections import defaultdict
-from datetime import datetime
 import json
 import os
-import sys
+from datetime import datetime
 
 DEFAULT_INPUT_FILE = "history.jsonl"
 DEFAULT_OUTPUT_DIR = "history_split"
+
 
 def get_month_key(line_dict):
     """Extracts the year-month key from the allure history record.
@@ -15,7 +14,11 @@ def get_month_key(line_dict):
     Falls back to current month if not found.
     """
     # Allure 3 runs often put timestamps under 'start' or inside a 'time' object
-    timestamp_ms = line_dict.get("timestamp") or line_dict.get("start") or (line_dict.get("time", {}).get("start") if "time" in line_dict else None)
+    timestamp_ms = (
+        line_dict.get("timestamp")
+        or line_dict.get("start")
+        or (line_dict.get("time", {}).get("start") if "time" in line_dict else None)
+    )
     if not timestamp_ms and "time" in line_dict:
         timestamp_ms = line_dict["time"].get("start")
 
@@ -36,7 +39,7 @@ def split_history_by_month(input_file, output_dir, component=None):
     # Dictionary to keep open file handles or append to files efficiently
     files_tracked = set()
 
-    with open(input_file, "r", encoding="utf-8") as infile:
+    with open(input_file, encoding="utf-8") as infile:
         for line in infile:
             line = line.strip()
             if not line:
@@ -49,14 +52,18 @@ def split_history_by_month(input_file, output_dir, component=None):
 
                 # Append line to the specific month's file
                 mode = "a" if output_filename in files_tracked else "w"
-                with open(os.path.join(output_dir, output_filename), mode, encoding="utf-8") as outfile:
+                with open(
+                    os.path.join(output_dir, output_filename), mode, encoding="utf-8"
+                ) as outfile:
                     outfile.write(line + "\n")
 
                 files_tracked.add(output_filename)
             except json.JSONDecodeError:
                 # Fallback for malformed lines
                 with open(
-                    os.path.join(output_dir, "history_corrupted.jsonl"), "a", encoding="utf-8"
+                    os.path.join(output_dir, "history_corrupted.jsonl"),
+                    "a",
+                    encoding="utf-8",
                 ) as outfile:
                     outfile.write(line + "\n")
 
@@ -80,11 +87,12 @@ if __name__ == "__main__":
         help="Output directory for split files (default: history_split)",
     )
     parser.add_argument(
-        "-c", "--component",
+        "-c",
+        "--component",
         type=str,
         default=None,
         help="Viper component name",
-        action="store"
+        action="store",
     )
     args = parser.parse_args()
     input_file = args.input
