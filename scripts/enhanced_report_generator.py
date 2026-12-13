@@ -18,6 +18,14 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+# Maximum number of runs kept in each component's Allure 3 history file
+HISTORY_LIMIT = 20
+
+# Hard cap on the size of each component's history file. GitHub rejects files
+# larger than 100 MiB, and history entries grow with the number of tests, so a
+# run-count limit alone is not enough. The newest runs that fit are kept.
+HISTORY_MAX_BYTES = 60 * 1000 * 1000
+
 # Component configurations
 COMPONENTS = [
     {
@@ -221,11 +229,63 @@ def write_config_file(component):
         "name": f"{component['name']} Allure Report",
         "historyPath": f"{testpath}/allure-history-{component['name']}.jsonl",
         "appendHistory": True,
+        # Keep only the newest N runs in the history file. Without a limit the
+        # .jsonl grows on every run and eventually exceeds GitHub's 100 MiB
+        # per-file limit (entries are ~3 MB for xradio/astroviper).
+        "historyLimit": HISTORY_LIMIT,
     }
     os.makedirs(testpath, exist_ok=True)
     with open(f"{testpath}/allure-config-{component['name']}.json", "w") as f:
         json.dump(config, f, indent=2)
     return f"{testpath}"
+
+
+def enforce_history_size(path, max_bytes=HISTORY_MAX_BYTES):
+    """Keep an Allure 3 history file (one JSON object per line) under max_bytes.
+
+    Drops the oldest runs first. The newest run is always kept; if it alone is
+    over budget, the bulky error ``message``/``trace`` fields of its test
+    results are stripped so the file can still be pushed to gh-pages.
+    """
+    if not os.path.exists(path):
+        return
+
+    with open(path, "rb") as f:
+        lines = [line for line in f.read().splitlines(keepends=True) if line.strip()]
+    if not lines:
+        return
+
+    kept, total = [], 0
+    for line in reversed(lines):
+        if kept and total + len(line) > max_bytes:
+            break
+        kept.append(line)
+        total += len(line)
+    kept.reverse()
+
+    if len(kept) == 1 and total > max_bytes:
+        try:
+            entry = json.loads(kept[0])
+            for result in entry.get("testResults", {}).values():
+                result.pop("trace", None)
+                result.pop("message", None)
+            kept[0] = (json.dumps(entry) + "\n").encode("utf-8")
+            total = len(kept[0])
+        except (ValueError, AttributeError) as exc:
+            print(f"WARNING: could not shrink newest history entry in {path}: {exc}")
+        if total > max_bytes:
+            print(
+                f"WARNING: newest history entry in {path} is {total / 1e6:.1f} MB, "
+                f"over the {max_bytes / 1e6:.0f} MB budget"
+            )
+
+    if len(kept) < len(lines) or total != sum(len(line) for line in lines):
+        with open(path, "wb") as f:
+            f.writelines(kept)
+    print(
+        f"History {os.path.basename(path)}: {len(lines)} -> {len(kept)} runs, "
+        f"{total / 1e6:.1f} MB"
+    )
 
 
 def generate_allure_report(component):
@@ -273,6 +333,12 @@ def generate_allure_report(component):
         subprocess.run(generate_command, capture_output=True, text=True)
 
         print(f"Allure report generated for {component_name}")
+
+        # Allure 3 appends to the history file; make sure it stays pushable.
+        if not allure2_version:
+            enforce_history_size(
+                os.path.join(cpath, f"allure-history-{component_name}.jsonl")
+            )
 
         # Copy history for next run
         if allure2_version:
