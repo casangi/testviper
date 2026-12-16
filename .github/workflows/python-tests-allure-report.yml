@@ -164,26 +164,87 @@ jobs:
       with:
         paths: "/home/runner/work/testviper/testviper/tests/**/*-pytest-report.xml"
 
-    - name: Deploy history to gh-pages
-      uses: peaceiris/actions-gh-pages@v4
+    # #region agent log
+    - name: DEBUG - measure gh-pages and report size
       if: always()
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: gh-pages/main/
-        publish_branch: gh-pages
-        destination_dir: main
-        keep_files: true
-        force_orphan: false
+      continue-on-error: true
+      run: |
+        echo "### H-total: gh-pages checkout size (published site, excluding .git)"
+        du -sk --exclude=.git gh-pages | awk '{printf "%.1f MB total\n", $1/1024}'
+        echo "### H-top: top-level entries of gh-pages"
+        (cd gh-pages && du -sk --exclude=.git * .[!.]* 2>/dev/null | sort -n | tail -15 | awk '{printf "%9.1f MB  %s\n", $1/1024, $2}')
+        echo "### H-main: entries under gh-pages/main"
+        (cd gh-pages/main && du -sk * 2>/dev/null | sort -n | tail -20 | awk '{printf "%9.1f MB  %s\n", $1/1024, $2}')
+        echo "### H-depth: largest directories (depth 3) under gh-pages/main"
+        du -k --max-depth=3 gh-pages/main 2>/dev/null | sort -n | tail -25 | awk '{printf "%9.1f MB  %s\n", $1/1024, $2}'
+        echo "### H-files: 20 largest files in gh-pages"
+        find gh-pages -path gh-pages/.git -prune -o -type f -printf '%s %p\n' | sort -n | tail -20 | awk '{printf "%9.1f MB  %s\n", $1/1048576, $2}'
+        echo "### H-stale: files on gh-pages vs files in the new report, per component"
+        for comp in testviper toolviper xradio graphviper astroviper; do
+          old_n=$(find "gh-pages/main/$comp" -type f 2>/dev/null | wc -l)
+          old_mb=$(du -sk "gh-pages/main/$comp" 2>/dev/null | awk '{printf "%.1f", $1/1024}')
+          new_n=$(find "allure-report/$comp" -type f 2>/dev/null | wc -l)
+          new_mb=$(du -sk "allure-report/$comp" 2>/dev/null | awk '{printf "%.1f", $1/1024}')
+          echo "$comp: on gh-pages files=$old_n size=${old_mb:-0}MB | new report files=$new_n size=${new_mb:-0}MB"
+        done
+        echo "### H-other: legacy/other dirs"
+        du -sk gh-pages/main/allure-history gh-pages/main/allure3-history gh-pages/__MACOSX 2>/dev/null | awk '{printf "%9.1f MB  %s\n", $1/1024, $2}'
+    # #endregion
 
-    - name: Deploy report to gh-pages
+    # Deploying with keep_files: true made every run ADD its Allure 3 data files
+    # (data/test-results, data/test-cases, data/attachments use per-run hashed
+    # names) on top of all previous runs, so main/<component> grew to GBs and
+    # the GitHub Pages artifact exceeded its size limit. Instead, build the
+    # complete main/ tree for this run in one place and deploy it with
+    # keep_files: false so stale files are removed.
+    - name: Stage site content for gh-pages
+      if: always()
+      run: |
+        mkdir -p site-staging
+        # Fresh report for every component generated in this run
+        if [ -d allure-report ]; then
+          cp -a allure-report/. site-staging/
+        fi
+        # History (written by allure into the gh-pages checkout) and legacy
+        # history; do not overwrite anything the new report already provides.
+        for d in allure3-history allure-history; do
+          if [ -d "gh-pages/main/$d" ]; then
+            mkdir -p "site-staging/$d"
+            cp -a -n "gh-pages/main/$d/." "site-staging/$d/"
+          fi
+        done
+        # Keep the previous report of any component not regenerated this run
+        for comp in testviper toolviper xradio graphviper astroviper; do
+          if [ ! -d "allure-report/$comp" ] && [ -d "gh-pages/main/$comp" ]; then
+            echo "No new report for $comp, keeping previous one"
+            cp -a "gh-pages/main/$comp" "site-staging/$comp"
+          fi
+        done
+        du -sk site-staging | awk '{printf "Staged site: %.1f MB\n", $1/1024}'
+
+    # #region agent log
+    - name: DEBUG - measure staged site
+      if: always()
+      continue-on-error: true
+      run: |
+        echo "### H-staged: size of the site that will be deployed"
+        du -sk site-staging | awk '{printf "%.1f MB total\n", $1/1024}'
+        (cd site-staging && du -sk * 2>/dev/null | sort -n | tail -15 | awk '{printf "%9.1f MB  %s\n", $1/1024, $2}')
+        echo "### H-staged-files: file counts per component"
+        for comp in testviper toolviper xradio graphviper astroviper; do
+          echo "$comp: files=$(find "site-staging/$comp" -type f 2>/dev/null | wc -l)"
+        done
+    # #endregion
+
+    - name: Deploy site to gh-pages
       uses: peaceiris/actions-gh-pages@v4
       if: always()
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: allure-report
+        publish_dir: site-staging
         publish_branch: gh-pages
         destination_dir: main
-        keep_files: true
+        keep_files: false
         force_orphan: false
     - name: Check subprocess return codes
       run: |
