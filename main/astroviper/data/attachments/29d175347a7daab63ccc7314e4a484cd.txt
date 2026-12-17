@@ -1,0 +1,102 @@
+INFO     toolviper:logger.py:78 simulate_processing_set: 3700 times x 903 baselines x 3 channels x 2 polarizations in 1 x 3 chunks.
+INFO     toolviper:logger.py:78 ================================================================
+ simulate_processing_set timing
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 10.230  (100.0%)
+    build coordinates + MSv4 metadata    0.010  (0%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty MSv4 on disk     0.204  (2%)
+    interpolate data coords       0.000  (0%)
+    create map/reduce graph       0.000  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.004  (0%)
+    compute dask graph            9.940  (97%)
+    consolidate metadata + schema check    0.070  (1%)
+
+----------------------------------------------------------------
+ TOTAL (T_total)              10.231
+ sum of phases above          10.230  (100.0% of total accounted)
+================================================================
+INFO     toolviper:logger.py:78 simulate_processing_set node-task timing over the 3 (time, frequency) chunks (seconds)
+                 mean  median   max  total
+node task step                            
+T_uvw           7.827   8.728 8.739 23.482
+T_beams         0.000   0.000 0.000  0.000
+T_visibilities  0.350   0.388 0.388  1.049
+T_noise         0.009   0.009 0.009  0.027
+T_write         0.181   0.050 0.444  0.543
+T_simulate_task 8.369   9.187 9.571 25.107
+INFO     toolviper:logger.py:78 Number of frequency chunks ... : 3
+INFO     toolviper:logger.py:78 Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 3 node tasks, one per frequency chunk of ~1 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): none; each node task writes its whole image chunk as one on-disk chunk per variable (full l/m extent).
+INFO     toolviper:logger.py:78 ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 70.536  (100.0%)
+    create empty image xds        0.050  (0%)
+    write empty image to disk     0.095  (0%)
+    determine chunks + parallel coords    0.004  (0%)
+    create empty data vars on disk    0.097  (0%)
+    open processing set           0.186  (0%)
+    interpolate data coords       0.002  (0%)
+    input preflight               0.026  (0%)
+    add lazy input data           0.000  (0%)
+    create map/reduce graph       0.002  (0%)
+    get compute resources         0.001  (0%)
+    generate dask graph           0.033  (0%)
+    compute dask graph           70.002  (99%)
+    write find_continuum first round    0.000  (0%)
+    drain find_continuum moments    0.000  (0%)
+    consolidate metadata          0.039  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)     70.567
+ sum of phases above          70.536  (100.0% of total accounted)
+================================================================
+INFO     toolviper:logger.py:78 AstroVIPER node-task timing over the 3 frequency chunks (seconds)
+                                                                          mean  median    max  total
+phase                                        step                                                   
+PREPARATION (once per chunk)                 phase total                 9.996   9.996  9.996  9.996
+                                             imaging weights             0.044   0.044  0.044  0.044
+                                             gcf kernel                  0.000   0.000  0.000  0.000
+                                             vis mask                    0.003   0.003  0.003  0.003
+                                             uv-sampling grid (PSF)      4.796   4.796  4.796  4.796
+                                             fft normalize (PSF)         2.344   2.344  2.344  2.344
+                                             primary beam                0.621   0.621  0.621  0.621
+                                             pol transform               0.011   0.011  0.011  0.011
+                                             psf gaussian fit            2.169   2.169  2.169  2.169
+                                             (unaccounted)               0.007   0.007  0.007  0.007
+RESIDUAL UPDATE (summed over imaging cycles) phase total                41.792  41.792 41.792 41.792
+                                             gcf kernel                  0.000   0.000  0.000  0.000
+                                             pol transform               0.955   0.955  0.955  0.955
+                                             degrid (model->vis)         1.552   1.552  1.552  1.552
+                                             fft (degrid)                6.013   6.013  6.013  6.013
+                                             residual vis (obs-model)    0.071   0.071  0.071  0.071
+                                             vis mask                    0.007   0.007  0.007  0.007
+                                             uv-sampling grid            0.000   0.000  0.000  0.000
+                                             vis grid (vis->image)      26.513  26.513 26.513 26.513
+                                             fft (grid)                  6.650   6.650  6.650  6.650
+                                             (unaccounted)               0.031   0.031  0.031  0.031
+AUTO MASK (summed over residual updates)     phase total                 0.000   0.000  0.000  0.000
+STOP TEST (summed over residual updates)     phase total                 4.532   4.532  4.532  4.532
+MODEL UPDATE (summed over imaging cycles)    phase total                 6.494   6.494  6.494  6.494
+                                             cycle control               0.001   0.001  0.001  0.001
+                                             make mask                   0.217   0.217  0.217  0.217
+                                             deconvolve                  6.240   6.240  6.240  6.240
+                                             convergence / merge         0.001   0.001  0.001  0.001
+                                             (unaccounted)               0.035   0.035  0.035  0.035
+RESTORE                                      phase total                 1.498   1.498  1.498  1.498
+PRIMARY-BEAM CORRECTION                      phase total                 0.925   0.925  0.925  0.925
+NODE I/O                                     phase total                 1.549   0.000  4.648  4.648
+                                             make empty image            0.062   0.062  0.062  0.062
+                                             load visibilities           0.262   0.262  0.262  0.262
+                                             channel loop bookkeeping    0.062   0.062  0.062  0.062
+                                             image statistics            2.662   2.662  2.662  2.662
+                                             find_continuum first round  0.000   0.000  0.000  0.000
+                                             write image                 1.601   1.601  1.601  1.601
+TASK TOTAL                                   T_image_cube_task          69.973  69.973 69.973 69.973
+                                             (outside the phases)        0.088   0.088  0.088  0.088
