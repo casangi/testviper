@@ -1,0 +1,109 @@
+02:53:47.623 | INFO    | Flow run 'mega-narwhal' - Beginning flow run 'mega-narwhal' for flow 'single-field-cube-imaging-flow'
+02:53:47.624 | INFO    | Flow run 'mega-narwhal' - View at http://127.0.0.1:53583/runs/flow-run/33c8e729-ba97-4ac3-b8fa-cea6d2e1b6b1
+02:53:47.628 | INFO    | Task run 'download_data-5c7' - Finished in state Completed()
+02:53:47.768 | INFO    | Task run 'inspect_processing_set-052' - Finished in state Completed()
+02:53:47.772 | INFO    | Task run 'configure_imaging_params-8ee' - Configured imaging loop parameters:{'image_params': {'image_size': [250, 250], 'cell_size': array([-6.30257785e-07,  6.30257785e-07]), 'phase_direction': array([ 2.8879233 , -0.60571344]), 'frequency_coords': array([3.72730587e+11, 3.72731197e+11, 3.72731807e+11, 3.72732417e+11,
+       3.72733028e+11]), 'polarization_coords': ['I'], 'time_coords': [0], 'fft_padding': 1.2}, 'imaging_weights_params': {'weighting': 'briggs', 'robust': 0.5, 'casa_weighting_implementation': False}, 'gridder': 'anti_alias', 'gridding_kernel_params': None, 'algorithm': 'hogbom', 'cycle_control_params': {'max_iter': 100, 'max_cycles': -1, 'threshold': 0.0, 'primary_beam_limit': 0.2, 'gain': 0.1, 'psf_sidelobe_factor': 1.5, 'max_iter_per_cycle': -1, 'min_psf_fraction': 0.05, 'max_psf_fraction': 0.8}, 'image_data_variables_keep': ['sky_residual', 'sky_model', 'mask', 'point_spread_function', 'primary_beam', 'beam_fit_params_point_spread_function'], 'processing_set_data_group_name': 'base', 'overwrite': True, 'single_precision_image': True, 'processing_function_threads': 1, 'n_mapping_parallelism': None, 'restore': False, 'fft_backend': 'pyfftw', 'write_visibility_model_to_ps': False}
+02:53:47.775 | INFO    | Task run 'configure_imaging_params-8ee' - Finished in state Completed()
+02:53:48.861 | ERROR   | Task run 'run_cube_imaging-686' - Task run failed with exception: ValueError("polarization_coords ['I'] is not supported for the linear instrument_polarization_basis: request ['I', 'Q'] or ['I', 'Q', 'U', 'V'] (the two parallel hands or all four correlations are gridded).")
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 1074, in run_context
+    yield self
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 1779, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 1095, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "/home/runner/work/testviper/testviper/external/flowviper/prefect_workflow/single_field_cube_imaging_example.py", line 294, in run_cube_imaging
+    clean_dict = image_cube_single_field(
+        ps_store=ps_store,
+    ...<18 lines>...
+        restore=imaging_config["restore"],
+    )
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/distributed_applications/imaging/image_cube_single_field.py", line 110, in wrapper
+    return function(*args, **kwargs)
+  File "/home/runner/work/testviper/testviper/external/toolviper/src/toolviper/utils/parameter.py", line 71, in wrapper
+    return function(*args, **kwargs)
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/distributed_applications/imaging/image_cube_single_field.py", line 1032, in image_cube_single_field
+    check_config(locals(), mode=CUBE_SINGLE_FIELD, require_complete=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/processing_functions/imaging/config_check/check_config.py", line 39, in check_config
+    check_residual_update(config, mode=mode, require_complete=require_complete)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/processing_functions/imaging/config_check/param_check_residual_update.py", line 334, in check_residual_update
+    correlations = correlations_for_stokes(
+        image_params["polarization_coords"], config["instrument_polarization_basis"]
+    )
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/processing_functions/imaging/utils/imaging_polarization.py", line 64, in correlations_for_stokes
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: polarization_coords ['I'] is not supported for the linear instrument_polarization_basis: request ['I', 'Q'] or ['I', 'Q', 'U', 'V'] (the two parallel hands or all four correlations are gridded).
+02:53:48.868 | ERROR   | Task run 'run_cube_imaging-686' - Finished in state Failed("Task run encountered an exception ValueError: polarization_coords ['I'] is not supported for the linear instrument_polarization_basis: request ['I', 'Q'] or ['I', 'Q', 'U', 'V'] (the two parallel hands or all four correlations are gridded).")
+02:53:48.869 | ERROR   | Flow run 'mega-narwhal' - Encountered exception during execution: ValueError("polarization_coords ['I'] is not supported for the linear instrument_polarization_basis: request ['I', 'Q'] or ['I', 'Q', 'U', 'V'] (the two parallel hands or all four correlations are gridded).")
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/flow_engine.py", line 1465, in run_context
+    yield self
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/flow_engine.py", line 2349, in run_flow_sync
+    engine.call_flow_fn()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/flow_engine.py", line 1490, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "/home/runner/work/testviper/testviper/external/flowviper/prefect_workflow/single_field_cube_imaging_example.py", line 590, in single_field_cube_imaging_flow
+    returned_clean_dict = run_cube_imaging(
+        ps_store,
+    ...<4 lines>...
+        dask_memory_limit=dask_memory_limit,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/tasks.py", line 1249, in __call__
+    return run_task(
+        task=self,
+    ...<2 lines>...
+        return_type=return_type,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 2048, in run_task
+    return run_task_sync(**kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 1782, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 636, in result
+    raise self._raised
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 1074, in run_context
+    yield self
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 1779, in run_task_sync
+    engine.call_task_fn(txn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/task_engine.py", line 1095, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/prefect/utilities/callables/__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+  File "/home/runner/work/testviper/testviper/external/flowviper/prefect_workflow/single_field_cube_imaging_example.py", line 294, in run_cube_imaging
+    clean_dict = image_cube_single_field(
+        ps_store=ps_store,
+    ...<18 lines>...
+        restore=imaging_config["restore"],
+    )
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/distributed_applications/imaging/image_cube_single_field.py", line 110, in wrapper
+    return function(*args, **kwargs)
+  File "/home/runner/work/testviper/testviper/external/toolviper/src/toolviper/utils/parameter.py", line 71, in wrapper
+    return function(*args, **kwargs)
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/distributed_applications/imaging/image_cube_single_field.py", line 1032, in image_cube_single_field
+    check_config(locals(), mode=CUBE_SINGLE_FIELD, require_complete=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/processing_functions/imaging/config_check/check_config.py", line 39, in check_config
+    check_residual_update(config, mode=mode, require_complete=require_complete)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/processing_functions/imaging/config_check/param_check_residual_update.py", line 334, in check_residual_update
+    correlations = correlations_for_stokes(
+        image_params["polarization_coords"], config["instrument_polarization_basis"]
+    )
+  File "/home/runner/work/testviper/testviper/external/astroviper/src/astroviper/processing_functions/imaging/utils/imaging_polarization.py", line 64, in correlations_for_stokes
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: polarization_coords ['I'] is not supported for the linear instrument_polarization_basis: request ['I', 'Q'] or ['I', 'Q', 'U', 'V'] (the two parallel hands or all four correlations are gridded).
+02:53:48.894 | INFO    | Flow run 'mega-narwhal' - Finished in state Failed("Flow run encountered an exception: ValueError: polarization_coords ['I'] is not supported for the linear instrument_polarization_basis: request ['I', 'Q'] or ['I', 'Q', 'U', 'V'] (the two parallel hands or all four correlations are gridded).")
