@@ -1,0 +1,328 @@
+INFO     client:logger.py:78 simulate_processing_set: 4 times x 28 baselines x 24 channels x 2 polarizations in 1 x 2 chunks.
+INFO     client:logger.py:78 ================================================================
+ simulate_processing_set timing
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 1.272  (100.0%)
+    build coordinates + MSv4 metadata    0.015  (1%)
+    determine chunks + parallel coords    0.000  (0%)
+    create empty MSv4 on disk     0.197  (15%)
+    interpolate data coords       0.000  (0%)
+    create map/reduce graph       0.000  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.003  (0%)
+    compute dask graph            0.981  (77%)
+    consolidate metadata + schema check    0.075  (6%)
+
+----------------------------------------------------------------
+ TOTAL (T_total)               1.272
+ sum of phases above           1.272  (100.0% of total accounted)
+================================================================
+INFO     client:logger.py:78 simulate_processing_set node-task timing over the 2 (time, frequency) chunks (seconds)
+                 mean  median   max  total
+node task step                            
+T_uvw           0.022   0.022 0.031  0.044
+T_beams         0.008   0.008 0.008  0.015
+T_visibilities  0.005   0.005 0.009  0.010
+T_noise         0.000   0.000 0.000  0.000
+T_write         0.236   0.236 0.470  0.473
+T_simulate_task 0.279   0.279 0.512  0.557
+INFO     client:logger.py:78 Number of frequency chunks ... : 3
+INFO     client:logger.py:78 Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 3 node tasks, one per frequency chunk of ~16 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): {'frequency': 1, 'l': 32, 'm': 32}; each node task writes every finished on-disk frequency chunk as soon as its channels are imaged, split along the listed dimensions (unlisted dimensions stay unchunked).
+WARNING  client:logger.py:78 node task 1: 24 samples lie beyond the uv grid (|u| < 2288.25, |v| < 2288.25 wavelengths with the cell 0.000193925 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them.
+WARNING  client:logger.py:78 node task 2: 48 samples lie beyond the uv grid (|u| < 2288.25, |v| < 2288.25 wavelengths with the cell 0.000193925 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them.
+INFO     client:logger.py:78 ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 6.689  (99.3%)
+    create empty image xds        0.002  (0%)
+    determine chunks + parallel coords    0.001  (0%)
+    open processing set           0.105  (2%)
+    interpolate data coords       0.001  (0%)
+    add lazy input data           0.000  (0%)
+    input preflight               0.027  (0%)
+    check target restoring beam    0.000  (0%)
+    write empty image to disk     0.041  (1%)
+    create empty data vars on disk    0.052  (1%)
+    create map/reduce graph       0.001  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.007  (0%)
+    compute dask graph            6.399  (96%)
+    write find_continuum first round    0.029  (0%)
+    drain find_continuum moments    0.014  (0%)
+    consolidate metadata          0.011  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      6.737
+ sum of phases above           6.689  (99.3% of total accounted)
+================================================================
+INFO     client:logger.py:78 AstroVIPER node-task timing over the 3 frequency chunks (seconds)
+                                                                         mean  median   max  total
+phase                                        step                                                 
+PREPARATION (once per chunk)                 phase total                2.507   2.426 2.719  7.521
+                                             imaging weights            0.027   0.026 0.031  0.082
+                                             gcf kernel                 0.002   0.002 0.002  0.005
+                                             vis mask                   0.005   0.005 0.005  0.014
+                                             uv-sampling grid (PSF)     0.103   0.111 0.116  0.308
+                                             fft normalize (PSF)        0.137   0.134 0.170  0.411
+                                             primary beam               0.299   0.251 0.410  0.897
+                                             pol transform              0.034   0.033 0.043  0.103
+                                             psf gaussian fit           1.790   1.664 2.050  5.369
+                                             (unaccounted)              0.111   0.109 0.123  0.332
+RESIDUAL UPDATE (summed over imaging cycles) phase total                0.551   0.384 0.903  1.652
+                                             gcf kernel                 0.002   0.002 0.002  0.006
+                                             pol transform              0.067   0.068 0.073  0.202
+                                             degrid (model->vis)        0.000   0.000 0.000  0.000
+                                             fft (degrid)               0.000   0.000 0.000  0.000
+                                             residual vis (obs-model)   0.000   0.000 0.000  0.000
+                                             vis mask                   0.005   0.005 0.005  0.015
+                                             vis grid (vis->image)      0.124   0.114 0.149  0.372
+                                             fft (grid)                 0.104   0.105 0.115  0.313
+                                             (unaccounted)              0.248   0.098 0.559  0.743
+AUTO MASK (summed over residual updates)     phase total                0.000   0.000 0.000  0.000
+STOP TEST (summed over residual updates)     phase total                0.132   0.140 0.156  0.395
+MODEL UPDATE (summed over imaging cycles)    phase total                0.000   0.000 0.000  0.000
+                                             cycle control              0.000   0.000 0.000  0.000
+                                             convergence / merge        0.000   0.000 0.000  0.000
+                                             (unaccounted)              0.000   0.000 0.000  0.000
+RESTORE                                      phase total                0.000   0.000 0.000  0.000
+PRIMARY-BEAM CORRECTION                      phase total                0.153   0.130 0.209  0.458
+NODE I/O                                     phase total                1.653   1.464 2.141  4.958
+                                             make empty image           0.003   0.003 0.003  0.009
+                                             load visibilities          0.027   0.025 0.045  0.082
+                                             channel loop bookkeeping   0.095   0.077 0.133  0.285
+                                             image statistics           0.125   0.127 0.143  0.374
+                                             find_continuum first round 1.214   0.973 1.730  3.643
+                                             write image                0.189   0.179 0.224  0.566
+TASK TOTAL                                   T_image_cube_task          5.162   5.092 5.929 15.486
+                                             (outside the phases)       0.167   0.172 0.176  0.501
+WARNING  client:logger.py:78 WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread
+WARNING  client:logger.py:78 WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread
+WARNING  client:logger.py:78 WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread
+INFO     client:logger.py:78 ================================================================
+ find_continuum timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 17.440  (100.0%)
+    open and check the image      0.014  (0%)
+    register the cubes, parallel coords    0.030  (0%)
+    create map/reduce graphs (all passes)    0.003  (0%)
+    generate dask graphs (all passes)    0.027  (0%)
+    compute dask graphs (all passes)   14.178  (81%)
+    findContinuum between the passes    3.189  (18%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)     17.440
+ sum of phases above          17.440  (100.0% of total accounted)
+================================================================
+INFO     client:logger.py:78 ================================================================
+ find_continuum node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+NODE TASK (one chunk of one pass): 9.750  (100.0%)
+    load the chunk                6.751  (69%)
+    reductions                    2.999  (31%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    9.750
+ sum of phases above           9.750  (100.0% of total accounted)
+================================================================
+WARNING  client:logger.py:78 WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread
+WARNING  client:logger.py:78 WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread
+WARNING  client:logger.py:78 WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread
+INFO     client:logger.py:78 ================================================================
+ find_continuum timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 16.577  (100.0%)
+    open and check the image      0.014  (0%)
+    register the cubes, parallel coords    0.029  (0%)
+    create map/reduce graphs (all passes)    0.003  (0%)
+    generate dask graphs (all passes)    0.027  (0%)
+    compute dask graphs (all passes)   13.375  (81%)
+    findContinuum between the passes    3.129  (19%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)     16.577
+ sum of phases above          16.577  (100.0% of total accounted)
+================================================================
+INFO     client:logger.py:78 ================================================================
+ find_continuum node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+NODE TASK (one chunk of one pass): 8.914  (100.0%)
+    load the chunk                5.590  (63%)
+    reductions                    3.324  (37%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    8.914
+ sum of phases above           8.914  (100.0% of total accounted)
+================================================================
+INFO     client:logger.py:78 find_continuum_ultra pass 0 (first round: primary-beam masks, per-channel rows, moments): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 1 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 2 (moments of the selection, noise of its channels): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 3 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 4 (moments of the selection): 1 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 5 (moments of the selection): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 ================================================================
+ find_continuum_ultra timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 7.475  (99.6%)
+    open and check the spectral window    0.031  (0%)
+    settings                      0.014  (0%)
+    first-round store and rows    0.038  (1%)
+    layout and memory plan        0.005  (0%)
+    create map/reduce graphs (all passes)    0.041  (1%)
+    generate dask graphs (all passes)    0.013  (0%)
+    compute dask graphs (all passes)    7.246  (97%)
+    read primary-beam planes      0.003  (0%)
+    read the maps of the passes    0.004  (0%)
+    write the regions of the passes    0.031  (0%)
+    first-round maps and joint mask    0.005  (0%)
+    spectra                       0.002  (0%)
+    channel selection             0.003  (0%)
+    selection maps and statistics    0.004  (0%)
+    decisions of the rounds       0.001  (0%)
+    products                      0.000  (0%)
+    write the joint mask          0.032  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      7.503
+ sum of phases above           7.475  (99.6% of total accounted)
+================================================================
+INFO     client:logger.py:78 ================================================================
+ find_continuum_ultra node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+FREQUENCY TASK (one chunk of one pass): 2.875  (95.7%)
+    wait for the reads            1.384  (48%)
+    masks                         0.009  (0%)
+    moments                       0.003  (0%)
+    spectra                       0.008  (0%)
+    noise                         0.004  (0%)
+    first round                   0.011  (0%)
+    write the moment partials     1.457  (51%)
+
+MERGE TASK (one tile of the maps of one pass): 0.024  (0.8%)
+    read the partials             0.004  (17%)
+    merge                         0.000  (1%)
+    write the maps                0.020  (82%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    3.005
+ sum of phases above           2.900  (96.5% of total accounted)
+================================================================
+INFO     client:logger.py:78 find_continuum_ultra pass 0 (first round: primary-beam masks, per-channel rows, moments): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 1 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 2 (moments of the selection, noise of its channels): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 3 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 4 (moments of the selection): 1 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 5 (moments of the selection): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 ================================================================
+ find_continuum_ultra timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 7.591  (99.6%)
+    open and check the spectral window    0.031  (0%)
+    settings                      0.014  (0%)
+    first-round store and rows    0.039  (1%)
+    layout and memory plan        0.005  (0%)
+    create map/reduce graphs (all passes)    0.042  (1%)
+    generate dask graphs (all passes)    0.013  (0%)
+    compute dask graphs (all passes)    7.361  (97%)
+    read primary-beam planes      0.003  (0%)
+    read the maps of the passes    0.004  (0%)
+    write the regions of the passes    0.032  (0%)
+    first-round maps and joint mask    0.005  (0%)
+    spectra                       0.003  (0%)
+    channel selection             0.003  (0%)
+    selection maps and statistics    0.004  (0%)
+    decisions of the rounds       0.001  (0%)
+    products                      0.000  (0%)
+    write the joint mask          0.032  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      7.619
+ sum of phases above           7.591  (99.6% of total accounted)
+================================================================
+INFO     client:logger.py:78 ================================================================
+ find_continuum_ultra node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+FREQUENCY TASK (one chunk of one pass): 2.964  (95.2%)
+    wait for the reads            1.923  (65%)
+    masks                         0.012  (0%)
+    moments                       0.003  (0%)
+    spectra                       0.008  (0%)
+    noise                         0.004  (0%)
+    first round                   0.008  (0%)
+    write the moment partials     1.007  (34%)
+
+MERGE TASK (one tile of the maps of one pass): 0.023  (0.7%)
+    read the partials             0.003  (14%)
+    merge                         0.000  (1%)
+    write the maps                0.020  (85%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    3.114
+ sum of phases above           2.988  (95.9% of total accounted)
+================================================================
+INFO     client:logger.py:78 find_continuum_ultra pass 0 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 1 (moments of the selection, noise of its channels): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 2 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 3 (moments of the selection): 1 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 find_continuum_ultra pass 4 (moments of the selection): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task
+INFO     client:logger.py:78 ================================================================
+ find_continuum_ultra timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 5.980  (99.6%)
+    open and check the spectral window    0.031  (1%)
+    settings                      0.014  (0%)
+    first-round store and rows    0.018  (0%)
+    layout and memory plan        0.005  (0%)
+    create map/reduce graphs (all passes)    0.031  (1%)
+    generate dask graphs (all passes)    0.010  (0%)
+    compute dask graphs (all passes)    5.786  (97%)
+    read primary-beam planes      0.003  (0%)
+    read the maps of the passes    0.003  (0%)
+    write the regions of the passes    0.031  (1%)
+    first-round maps and joint mask    0.005  (0%)
+    spectra                       0.003  (0%)
+    channel selection             0.003  (0%)
+    selection maps and statistics    0.004  (0%)
+    decisions of the rounds       0.001  (0%)
+    products                      0.000  (0%)
+    write the joint mask          0.032  (1%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      6.002
+ sum of phases above           5.980  (99.6% of total accounted)
+================================================================
+INFO     client:logger.py:78 ================================================================
+ find_continuum_ultra node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+FREQUENCY TASK (one chunk of one pass): 1.650  (73.7%)
+    wait for the reads            0.670  (41%)
+    masks                         0.006  (0%)
+    moments                       0.460  (28%)
+    spectra                       0.010  (1%)
+    noise                         0.003  (0%)
+    first round                   0.000  (0%)
+    write the moment partials     0.503  (30%)
+
+MERGE TASK (one tile of the maps of one pass): 0.017  (0.8%)
+    read the partials             0.002  (13%)
+    merge                         0.000  (1%)
+    write the maps                0.015  (87%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    2.240
+ sum of phases above           1.668  (74.4% of total accounted)
+================================================================

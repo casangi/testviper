@@ -1,0 +1,103 @@
+[[38;2;128;05;128m2026-12-28 07:47:42,002[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m simulate_processing_set: 6 times x 351 baselines x 2 channels x 2 polarizations in 2 x 2 chunks. 
+[[38;2;128;05;128m2026-12-28 07:47:44,019[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m ================================================================
+ simulate_processing_set timing
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 2.593  (100.0%)
+    build coordinates + MSv4 metadata    0.576  (22%)
+    determine chunks + parallel coords    0.000  (0%)
+    write sky image               0.050  (2%)
+    create empty MSv4 on disk     0.197  (8%)
+    interpolate data coords       0.000  (0%)
+    create map/reduce graph       0.001  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.008  (0%)
+    compute dask graph            1.686  (65%)
+    consolidate metadata + schema check    0.075  (3%)
+
+----------------------------------------------------------------
+ TOTAL (T_total)               2.593
+ sum of phases above           2.593  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-28 07:47:44,023[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m simulate_processing_set node-task timing over the 4 (time, frequency) chunks (seconds)
+                 mean  median   max  total
+node task step                            
+T_uvw           0.071   0.068 0.092  0.282
+T_beams         0.009   0.009 0.009  0.035
+T_visibilities  0.020   0.021 0.032  0.082
+T_noise         0.002   0.002 0.003  0.009
+T_write         0.522   0.629 0.823  2.088
+T_simulate_task 0.633   0.742 0.931  2.533 
+[[38;2;128;05;128m2026-12-28 07:47:44,260[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m Number of frequency chunks ... : 2 
+[[38;2;128;05;128m2026-12-28 07:47:44,331[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 2 node tasks, one per frequency chunk of ~1 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): none; each node task writes its whole image chunk as one on-disk chunk per variable (full l/m extent). 
+[[38;2;128;05;128m2026-12-28 07:47:46,470[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 2.305  (99.9%)
+    create empty image xds        0.002  (0%)
+    determine chunks + parallel coords    0.001  (0%)
+    open processing set           0.093  (4%)
+    interpolate data coords       0.000  (0%)
+    add lazy input data           0.000  (0%)
+    input preflight               0.009  (0%)
+    check target restoring beam    0.000  (0%)
+    write empty image to disk     0.035  (2%)
+    create empty data vars on disk    0.025  (1%)
+    create map/reduce graph       0.000  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.003  (0%)
+    compute dask graph            2.124  (92%)
+    write find_continuum first round    0.000  (0%)
+    drain find_continuum moments    0.000  (0%)
+    consolidate metadata          0.010  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      2.307
+ sum of phases above           2.305  (99.9% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-28 07:47:46,486[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m AstroVIPER node-task timing over the 2 frequency chunks (seconds)
+                                                                         mean  median   max  total
+phase                                        step                                                 
+PREPARATION (once per chunk)                 phase total                0.052   0.052 0.053  0.105
+                                             imaging weights            0.002   0.002 0.002  0.003
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             vis mask                   0.000   0.000 0.000  0.000
+                                             uv-sampling grid (PSF)     0.004   0.004 0.004  0.007
+                                             fft normalize (PSF)        0.006   0.006 0.008  0.012
+                                             primary beam               0.003   0.003 0.003  0.006
+                                             pol transform              0.001   0.001 0.001  0.002
+                                             psf gaussian fit           0.034   0.034 0.037  0.068
+                                             (unaccounted)              0.003   0.003 0.004  0.006
+RESIDUAL UPDATE (summed over imaging cycles) phase total                0.269   0.269 0.311  0.538
+                                             gcf kernel                 0.001   0.001 0.001  0.002
+                                             pol transform              0.056   0.056 0.068  0.111
+                                             degrid (model->vis)        0.029   0.029 0.032  0.058
+                                             fft (degrid)               0.044   0.044 0.047  0.089
+                                             residual vis (obs-model)   0.007   0.007 0.008  0.015
+                                             vis mask                   0.003   0.003 0.004  0.006
+                                             vis grid (vis->image)      0.067   0.067 0.079  0.134
+                                             fft (grid)                 0.046   0.046 0.055  0.092
+                                             (unaccounted)              0.015   0.015 0.019  0.030
+AUTO MASK (summed over residual updates)     phase total                0.040   0.040 0.049  0.081
+STOP TEST (summed over residual updates)     phase total                0.084   0.084 0.091  0.167
+MODEL UPDATE (summed over imaging cycles)    phase total                0.150   0.150 0.161  0.300
+                                             cycle control              0.001   0.001 0.001  0.002
+                                             make mask                  0.056   0.056 0.064  0.112
+                                             deconvolve                 0.068   0.068 0.071  0.136
+                                             convergence / merge        0.001   0.001 0.001  0.002
+                                             (unaccounted)              0.024   0.024 0.030  0.048
+RESTORE                                      phase total                0.000   0.000 0.000  0.000
+PRIMARY-BEAM CORRECTION                      phase total                0.006   0.006 0.006  0.012
+NODE I/O                                     phase total                0.024   0.024 0.025  0.049
+                                             make empty image           0.003   0.003 0.003  0.006
+                                             load visibilities          0.004   0.004 0.004  0.007
+                                             channel loop bookkeeping   0.005   0.005 0.005  0.009
+                                             image statistics           0.007   0.007 0.007  0.014
+                                             find_continuum first round 0.000   0.000 0.000  0.000
+                                             write image                0.006   0.006 0.006  0.012
+TASK TOTAL                                   T_image_cube_task          0.655   0.655 0.729  1.311
+                                             (outside the phases)       0.030   0.030 0.035  0.060 
