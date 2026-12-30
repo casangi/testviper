@@ -1,0 +1,140 @@
+[[38;2;128;05;128m2026-12-30 20:50:35,312[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m simulate_processing_set: 3700 times x 903 baselines x 3 channels x 2 polarizations in 1 x 3 chunks. 
+[[38;2;128;05;128m2026-12-30 20:50:47,403[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m ================================================================
+ simulate_processing_set timing
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 12.984  (100.0%)
+    build coordinates + MSv4 metadata    0.892  (7%)
+    determine chunks + parallel coords    0.001  (0%)
+    create empty MSv4 on disk     0.263  (2%)
+    interpolate data coords       0.000  (0%)
+    create map/reduce graph       0.000  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.003  (0%)
+    compute dask graph           11.772  (91%)
+    consolidate metadata + schema check    0.052  (0%)
+
+----------------------------------------------------------------
+ TOTAL (T_total)              12.984
+ sum of phases above          12.984  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-30 20:50:47,406[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m simulate_processing_set node-task timing over the 3 (time, frequency) chunks (seconds)
+                 mean  median    max  total
+node task step                             
+T_uvw           8.118   9.103  9.109 24.355
+T_beams         1.466   1.558  1.559  4.399
+T_visibilities  0.155   0.155  0.156  0.465
+T_noise         0.004   0.004  0.005  0.012
+T_write         0.233   0.082  0.535  0.699
+T_simulate_task 9.983  10.910 11.368 29.950 
+[[38;2;128;05;128m2026-12-30 20:50:47,744[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m Number of frequency chunks ... : 3 
+[[38;2;128;05;128m2026-12-30 20:51:02,500[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 3 node tasks, one per frequency chunk of ~1 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): none; each node task writes its whole image chunk as one on-disk chunk per variable (full l/m extent). 
+[[38;2;128;05;128m2026-12-30 20:51:38,863[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 51.279  (99.8%)
+    create empty image xds        0.042  (0%)
+    determine chunks + parallel coords    0.003  (0%)
+    open processing set           0.138  (0%)
+    interpolate data coords       0.001  (0%)
+    add lazy input data           0.000  (0%)
+    input preflight               0.021  (0%)
+    check target restoring beam   14.572  (28%)
+    write empty image to disk     0.065  (0%)
+    create empty data vars on disk    0.093  (0%)
+    create map/reduce graph       0.002  (0%)
+    get compute resources         0.001  (0%)
+    generate dask graph           0.027  (0%)
+    compute dask graph           36.288  (71%)
+    write find_continuum first round    0.000  (0%)
+    drain find_continuum moments    0.000  (0%)
+    consolidate metadata          0.027  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)     51.366
+ sum of phases above          51.279  (99.8% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-30 20:51:38,895[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m AstroVIPER node-task timing over the 3 frequency chunks (seconds)
+                                                                          mean  median    max  total
+phase                                        step                                                   
+PREPARATION (once per chunk)                 phase total                 4.493   4.493  4.493  4.493
+                                             imaging weights             0.024   0.024  0.024  0.024
+                                             gcf kernel                  0.000   0.000  0.000  0.000
+                                             vis mask                    0.001   0.001  0.001  0.001
+                                             uv-sampling grid (PSF)      1.808   1.808  1.808  1.808
+                                             fft normalize (PSF)         1.292   1.292  1.292  1.292
+                                             primary beam                0.246   0.246  0.246  0.246
+                                             pol transform               0.004   0.004  0.004  0.004
+                                             psf gaussian fit            1.112   1.112  1.112  1.112
+                                             (unaccounted)               0.006   0.006  0.006  0.006
+RESIDUAL UPDATE (summed over imaging cycles) phase total                18.558  18.558 18.558 18.558
+                                             gcf kernel                  0.001   0.001  0.001  0.001
+                                             pol transform               0.449   0.449  0.449  0.449
+                                             degrid (model->vis)         1.435   1.435  1.435  1.435
+                                             fft (degrid)                3.598   3.598  3.598  3.598
+                                             residual vis (obs-model)    0.029   0.029  0.029  0.029
+                                             vis mask                    0.003   0.003  0.003  0.003
+                                             vis grid (vis->image)       9.111   9.111  9.111  9.111
+                                             fft (grid)                  3.905   3.905  3.905  3.905
+                                             (unaccounted)               0.027   0.027  0.027  0.027
+AUTO MASK (summed over residual updates)     phase total                 0.000   0.000  0.000  0.000
+STOP TEST (summed over residual updates)     phase total                 2.346   2.346  2.346  2.346
+MODEL UPDATE (summed over imaging cycles)    phase total                 3.357   3.357  3.357  3.357
+                                             cycle control               0.001   0.001  0.001  0.001
+                                             make mask                   0.160   0.160  0.160  0.160
+                                             deconvolve                  3.172   3.172  3.172  3.172
+                                             convergence / merge         0.001   0.001  0.001  0.001
+                                             (unaccounted)               0.024   0.024  0.024  0.024
+RESTORE                                      phase total                 3.995   3.995  3.995  3.995
+PRIMARY-BEAM CORRECTION                      phase total                 0.296   0.296  0.296  0.296
+NODE I/O                                     phase total                 1.054   0.000  3.163  3.163
+                                             make empty image            0.054   0.054  0.054  0.054
+                                             load visibilities           0.393   0.393  0.393  0.393
+                                             channel loop bookkeeping    0.044   0.044  0.044  0.044
+                                             image statistics            1.042   1.042  1.042  1.042
+                                             find_continuum first round  0.000   0.000  0.000  0.000
+                                             write image                 1.630   1.630  1.630  1.630
+TASK TOTAL                                   T_image_cube_task          36.263  36.263 36.263 36.263
+                                             (outside the phases)        0.054   0.054  0.054  0.054 
+plane 200 MB, visibilities 107 MB per task; phase numbers in planes, relative to the start of the run; release numbers in MB; transparent huge pages not 'always'; the garbage collector was kept off during the direct runs (0 calls of gc.enable ignored); tasks (task id, channel): [(0, (100000000000.0,)), (1, (100500000000.0,)), (2, (101000000000.0,))]
+run 1: wall time 36.3 s, 1519613 minor page faults (reported only); traced peak 16.83 (budget 17.00), at return 0.002; resident set size peak 16.83, at return 0.002
+  load_processing_set: 1 call(s), adds at most 1.58 (budget 2.30); highest peak 1.58 on 0.00 held; resident set adds 1.52; untraced: net -0.051 (reported only), gross malloc +0.014; 0.4 s, 77210 minor page faults
+  imaging_setup_single_field: 1 call(s), adds at most 9.02 (budget 9.50); highest peak 10.26 on 1.24 held; resident set adds 9.02; untraced: net -0.000 (reported only), gross malloc +0.002; 4.5 s, 22673 minor page faults
+  ImagerCubeSingleField.residual_update: 3 call(s), adds at most 7.76 (budget 8.30); highest peak 16.47 on 9.83 held; resident set adds 7.76; untraced: net -0.000 (reported only), gross malloc +0.002; 18.6 s, 16134 minor page faults
+  model_update_cube_single_field: 2 call(s), adds at most 2.37 (budget 3.00); highest peak 10.45 on 9.83 held; resident set adds 2.36; untraced: net -0.007 (reported only), gross malloc +0.000; 3.4 s, 608686 minor page faults
+  finalize_image_products: 1 call(s), adds at most 4.38 (budget 4.90); highest peak 14.20 on 9.83 held; resident set adds 4.37; untraced: net -0.001 (reported only), gross malloc +0.000; 0.3 s, 8863 minor page faults
+  restore_finalized_image: 1 call(s), adds at most 3.00 (budget 3.50); highest peak 16.83 on 13.83 held; resident set adds 3.00; untraced: net -0.001 (reported only), gross malloc +0.002; 4.0 s, 22927 minor page faults
+  calculate_plane_statistics: 1 call(s), adds at most 3.26 (budget 3.70); highest peak 14.52 on 11.25 held; resident set adds 3.26; untraced: net -0.005 (reported only), gross malloc +0.000; 0.9 s, 52105 minor page faults
+  write_result_chunk: 9 call(s), adds at most 2.00 (budget 2.50); highest peak 13.25 on 11.25 held; resident set adds 1.64; untraced: net -0.001 (reported only), gross malloc +0.011; 1.2 s, 137858 minor page faults
+  write_result_chunk of a repeated plane: 1 call(s), adds at most 4.00 (budget 4.50); highest peak 15.25 on 11.25 held; resident set adds 3.51; untraced: net -0.489 (reported only), gross malloc +0.011; 0.4 s, 77169 minor page faults
+run 2: wall time 36.2 s, 1516140 minor page faults (reported only); traced peak 16.83 (budget 17.00), at return 0.003; resident set size peak 16.82, at return 0.001
+  load_processing_set: 1 call(s), adds at most 1.58 (budget 2.30); highest peak 1.58 on 0.00 held; resident set adds 1.49; untraced: net -0.083 (reported only), gross malloc +0.011; 0.4 s, 77242 minor page faults
+  imaging_setup_single_field: 1 call(s), adds at most 9.02 (budget 9.50); highest peak 10.26 on 1.24 held; resident set adds 9.02; untraced: net -0.000 (reported only), gross malloc +0.002; 4.5 s, 22668 minor page faults
+  ImagerCubeSingleField.residual_update: 3 call(s), adds at most 7.76 (budget 8.30); highest peak 16.47 on 9.83 held; resident set adds 7.76; untraced: net -0.000 (reported only), gross malloc +0.002; 18.5 s, 16099 minor page faults
+  model_update_cube_single_field: 2 call(s), adds at most 2.37 (budget 3.00); highest peak 10.45 on 9.83 held; resident set adds 2.36; untraced: net -0.007 (reported only), gross malloc +0.000; 3.3 s, 608728 minor page faults
+  finalize_image_products: 1 call(s), adds at most 4.38 (budget 4.90); highest peak 14.20 on 9.83 held; resident set adds 4.38; untraced: net -0.000 (reported only), gross malloc +0.000; 0.3 s, 8862 minor page faults
+  restore_finalized_image: 1 call(s), adds at most 3.00 (budget 3.50); highest peak 16.83 on 13.83 held; resident set adds 3.00; untraced: net -0.001 (reported only), gross malloc +0.002; 4.1 s, 21898 minor page faults
+  calculate_plane_statistics: 1 call(s), adds at most 3.26 (budget 3.70); highest peak 14.52 on 11.25 held; resident set adds 3.26; untraced: net -0.005 (reported only), gross malloc +0.000; 0.9 s, 49895 minor page faults
+  write_result_chunk: 9 call(s), adds at most 2.00 (budget 2.50); highest peak 13.25 on 11.25 held; resident set adds 1.64; untraced: net -0.001 (reported only), gross malloc +0.011; 1.2 s, 137789 minor page faults
+  write_result_chunk of a repeated plane: 1 call(s), adds at most 4.00 (budget 4.50); highest peak 15.25 on 11.25 held; resident set adds 3.53; untraced: net -0.469 (reported only), gross malloc +0.011; 0.4 s, 77197 minor page faults
+run 3: wall time 36.1 s, 1540779 minor page faults (reported only); traced peak 16.83 (budget 17.00), at return 0.003; resident set size peak 16.73, at return -0.084
+  load_processing_set: 1 call(s), adds at most 1.58 (budget 2.30); highest peak 1.58 on 0.00 held; resident set adds 1.52; untraced: net -0.052 (budget 0.25), gross malloc +0.011 (budget 0.05); 0.4 s, 77208 minor page faults
+  imaging_setup_single_field: 1 call(s), adds at most 9.02 (budget 9.50); highest peak 10.26 on 1.24 held; resident set adds 9.02; untraced: net -0.000 (budget 0.25), gross malloc +0.002 (budget 0.05); 4.5 s, 22671 minor page faults
+  ImagerCubeSingleField.residual_update: 3 call(s), adds at most 7.76 (budget 8.30); highest peak 16.47 on 9.83 held; resident set adds 7.76; untraced: net -0.000 (budget 0.25), gross malloc +0.002 (budget 0.05); 18.5 s, 30407 minor page faults
+  model_update_cube_single_field: 2 call(s), adds at most 2.37 (budget 3.00); highest peak 10.45 on 9.83 held; resident set adds 2.36; untraced: net -0.007 (budget 0.25), gross malloc +0.000 (budget 0.05); 3.3 s, 613844 minor page faults
+  finalize_image_products: 1 call(s), adds at most 4.38 (budget 4.90); highest peak 14.20 on 9.83 held; resident set adds 4.32; untraced: net -0.053 (budget 0.25), gross malloc +0.000 (budget 0.05); 0.3 s, 8862 minor page faults
+  restore_finalized_image: 1 call(s), adds at most 3.00 (budget 3.50); highest peak 16.83 on 13.83 held; resident set adds 2.91; untraced: net -0.001 (budget 0.25), gross malloc +0.002 (budget 0.05); 4.0 s, 21937 minor page faults
+  calculate_plane_statistics: 1 call(s), adds at most 3.26 (budget 3.70); highest peak 14.52 on 11.25 held; resident set adds 3.26; untraced: net -0.005 (budget 0.25), gross malloc +0.000 (budget 0.05); 0.9 s, 47743 minor page faults
+  write_result_chunk: 9 call(s), adds at most 2.00 (budget 2.50); highest peak 13.25 on 11.25 held; resident set adds 1.64; untraced: net -0.001 (budget 0.25), gross malloc +0.011 (budget 0.05); 1.3 s, 137736 minor page faults
+  write_result_chunk of a repeated plane: 1 call(s), adds at most 4.00 (budget 4.50); highest peak 15.25 on 11.25 held; resident set adds 3.54; untraced: net -0.462 (budget 0.25), gross malloc +0.011 (budget 0.05); 0.4 s, 77215 minor page faults
+run 1, the whole call of the distributed application: traced memory kept +0.0009 planes (+0.19 MB) not counting 0.01 MB of first imports (budgets 0.0300 planes and 10.0 MB), +0.09 MB after a collection that found 47 objects in reference cycles ([('builtins.cell', 22), ('builtins.set', 12), ('builtins.tuple', 3), ('builtins.function', 3)] not counting xarray's dropped lazy trees, reported only)
+run 1: malloc memory kept beyond traced memory and first imports +2.25 MB (budget 5.00): malloc in use +4.91, traced +0.11, tracemalloc's own +2.56; first imports +0.02, +0.01 and +0.01; malloc in use from the start of run 1 to the start of its node task +4.11, over the node task +0.79
+run 1: anonymous memory kept +0.3 MB (reported only), of which outside malloc +0.3 MB (budget 30.0)
+run 2 leaves: by reference counting alone +0.485 MB traced (budget 0.60); 0 garbage collections inside the run (budget 0); 1452 objects in reference cycles, 0 not counting xarray's dropped lazy trees (budget 0); after a collection +0.010 MB traced (budget 0.10), native +0.487 MB (budget 2.00), anonymous +0.139 MB (reported only), outside malloc +0.004 MB (budget 5.00); resident set size +0.001 planes (reported only)
+run 3 leaves: by reference counting alone +0.483 MB traced (budget 0.60); 0 garbage collections inside the run (budget 0); 1452 objects in reference cycles, 0 not counting xarray's dropped lazy trees (budget 0); after a collection +0.009 MB traced (budget 0.10), native +0.004 MB (budget 0.25), anonymous +0.000 MB (budget 5.00), outside malloc -0.000 MB (budget 3.00); resident set size -0.084 planes (reported only)
+run 3 - run 2, traced peak: -0.0000 (budget +-0.010)
+run 3 - run 2, traced memory at return: -0.0000 (budget +-0.010)

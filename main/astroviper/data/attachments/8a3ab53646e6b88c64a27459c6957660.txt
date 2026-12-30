@@ -1,0 +1,134 @@
+[[38;2;128;05;128m2026-12-30 20:53:12,889[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m simulate_processing_set: 48 times x 903 baselines x 5 channels x 4 polarizations in 8 x 1 chunks. 
+[[38;2;128;05;128m2026-12-30 20:53:16,782[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m ================================================================
+ simulate_processing_set timing
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 3.915  (100.0%)
+    build coordinates + MSv4 metadata    0.023  (1%)
+    determine chunks + parallel coords    0.000  (0%)
+    write sky image               0.077  (2%)
+    create empty MSv4 on disk     0.140  (4%)
+    interpolate data coords       0.000  (0%)
+    create map/reduce graph       0.002  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.016  (0%)
+    compute dask graph            3.604  (92%)
+    consolidate metadata + schema check    0.052  (1%)
+
+----------------------------------------------------------------
+ TOTAL (T_total)               3.916
+ sum of phases above           3.915  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-30 20:53:16,785[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m simulate_processing_set node-task timing over the 8 (time, frequency) chunks (seconds)
+                 mean  median   max  total
+node task step                            
+T_uvw           0.122   0.093 0.443  0.977
+T_beams         0.063   0.015 0.415  0.505
+T_visibilities  0.247   0.246 0.424  1.976
+T_noise         0.105   0.001 0.415  0.838
+T_write         0.496   0.442 1.293  3.965
+T_simulate_task 1.034   1.011 1.715  8.274 
+[[38;2;128;05;128m2026-12-30 20:53:16,890[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m Number of frequency chunks ... : 5 
+[[38;2;128;05;128m2026-12-30 20:53:16,953[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 5 node tasks, one per frequency chunk of ~1 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): none; each node task writes its whole image chunk as one on-disk chunk per variable (full l/m extent). 
+[[38;2;128;05;128m2026-12-30 20:53:35,956[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 19.098  (99.9%)
+    create empty image xds        0.002  (0%)
+    determine chunks + parallel coords    0.001  (0%)
+    open processing set           0.038  (0%)
+    interpolate data coords       0.000  (0%)
+    add lazy input data           0.000  (0%)
+    input preflight               0.006  (0%)
+    check target restoring beam    0.000  (0%)
+    write empty image to disk     0.026  (0%)
+    create empty data vars on disk    0.030  (0%)
+    create map/reduce graph       0.001  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.006  (0%)
+    compute dask graph           18.978  (99%)
+    write find_continuum first round    0.000  (0%)
+    drain find_continuum moments    0.000  (0%)
+    consolidate metadata          0.010  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)     19.122
+ sum of phases above          19.098  (99.9% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-30 20:53:35,966[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m   toolviper: [0m AstroVIPER node-task timing over the 5 frequency chunks (seconds)
+                                                                          mean  median    max  total
+phase                                        step                                                   
+PREPARATION (once per chunk)                 phase total                 0.310   0.360  0.450  1.551
+                                             imaging weights             0.010   0.006  0.022  0.049
+                                             gcf kernel                  0.000   0.000  0.000  0.000
+                                             vis mask                    0.000   0.000  0.000  0.001
+                                             uv-sampling grid (PSF)      0.055   0.051  0.081  0.273
+                                             fft normalize (PSF)         0.051   0.053  0.069  0.256
+                                             primary beam                0.023   0.028  0.034  0.116
+                                             pol transform               0.002   0.001  0.004  0.010
+                                             psf gaussian fit            0.164   0.184  0.261  0.821
+                                             (unaccounted)               0.005   0.005  0.006  0.023
+RESIDUAL UPDATE (summed over imaging cycles) phase total                 5.512   6.159  6.500 27.560
+                                             gcf kernel                  0.005   0.003  0.009  0.024
+                                             pol transform               0.496   0.546  0.605  2.478
+                                             degrid (model->vis)         0.669   0.643  1.103  3.347
+                                             fft (degrid)                1.330   1.360  1.617  6.649
+                                             residual vis (obs-model)    0.027   0.026  0.040  0.134
+                                             vis mask                    0.010   0.007  0.023  0.048
+                                             vis grid (vis->image)       1.914   2.060  2.423  9.572
+                                             fft (grid)                  0.982   1.051  1.308  4.909
+                                             (unaccounted)               0.080   0.083  0.108  0.401
+AUTO MASK (summed over residual updates)     phase total                 0.000   0.000  0.000  0.000
+STOP TEST (summed over residual updates)     phase total                 1.804   2.054  2.451  9.018
+MODEL UPDATE (summed over imaging cycles)    phase total                 3.344   3.495  3.721 16.721
+                                             cycle control               0.002   0.002  0.005  0.012
+                                             make mask                   0.143   0.157  0.188  0.717
+                                             deconvolve                  3.117   3.229  3.476 15.586
+                                             convergence / merge         0.003   0.003  0.006  0.017
+                                             (unaccounted)               0.078   0.078  0.097  0.389
+RESTORE                                      phase total                 0.234   0.075  0.922  1.172
+PRIMARY-BEAM CORRECTION                      phase total                 0.019   0.018  0.032  0.094
+NODE I/O                                     phase total                 0.330   0.237  0.763  1.648
+                                             make empty image            0.002   0.002  0.003  0.012
+                                             load visibilities           0.065   0.067  0.084  0.327
+                                             channel loop bookkeeping    0.008   0.008  0.012  0.042
+                                             image statistics            0.119   0.111  0.201  0.595
+                                             find_continuum first round  0.000   0.000  0.000  0.000
+                                             write image                 0.134   0.045  0.502  0.672
+TASK TOTAL                                   T_image_cube_task          11.615  12.832 13.823 58.077
+                                             (outside the phases)        0.063   0.061  0.095  0.313 
+
+mode four_correlations: correlations ['XX', 'XY', 'YX', 'YY'], Stokes ['I', 'Q', 'U', 'V']; threshold 3.3e-06 Jy
+Stokes I: max |error| / true I 7.18e+03, max |error| / allowance 0.244, floor rms 1.48e-05, floor peak 3.67e-05, residual rms 1.83e-06 Jy
+Stokes Q: max |error| / true I 0.294, max |error| / allowance 0.135, floor rms 6.47e-06, floor peak 2.66e-05, residual rms 9.93e-07 Jy
+Stokes U: max |error| / true I 0.3, max |error| / allowance 0.141, floor rms 6.46e-06, floor peak 2.5e-05, residual rms 9.85e-07 Jy
+Stokes V: max |error| / true I 0.298, max |error| / allowance 0.119, floor rms 7.42e-06, floor peak 2.59e-05, residual rms 1.07e-06 Jy
+clean dynamic range per channel: [27278.37686832 27347.36047917 28721.59421177 28322.82432703
+ 27405.66531828]
+beam FWHM (arcsec) per channel: [4.14926164 4.13221911 4.11439805 4.09246114 4.07242949]
+    chan stokes  n_cycles  iter_total  peakres_start  peakres_final  stop_code_imaging
+0      0      I        16        4470       0.503047       0.000003                  2
+1      1      I        16        4524       0.497617       0.000003                  2
+2      2      I        16        4430       0.490984       0.000003                  2
+3      3      I        15        4305       0.490734       0.000003                  2
+4      4      I        17        4675       0.496413       0.000003                  2
+5      0      Q        16        1719      -0.116523       0.000003                  2
+6      1      Q        16        1775       0.111873       0.000003                  2
+7      2      Q        16        1968       0.109595       0.000003                  2
+8      3      Q        15        1961       0.109003       0.000003                  2
+9      4      Q        17        1767      -0.114509       0.000003                  2
+10     0      U        16        1715      -0.131267       0.000003                  2
+11     1      U        16        1791      -0.089089       0.000003                  2
+12     2      U        16        1960      -0.086381       0.000003                  2
+13     3      U        15        1908      -0.086050       0.000003                  2
+14     4      U        17        1711      -0.085935       0.000003                  2
+15     0      V        16        1610       0.137484       0.000003                  2
+16     1      V        16        1690       0.136449       0.000003                  2
+17     2      V        16        1886       0.134913       0.000003                  2
+18     3      V        15        1851       0.134044       0.000003                  2
+19     4      V        17        1688       0.133667       0.000003                  2
+simulate 3.9 s, image 19.2 s

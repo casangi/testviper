@@ -1,0 +1,77 @@
+[[38;2;128;05;128m2026-12-30 21:46:33,319[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Number of frequency chunks ... : 4 
+[[38;2;128;05;128m2026-12-30 21:46:35,683[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 4 node tasks, one per frequency chunk of ~1 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): none; each node task writes its whole image chunk as one on-disk chunk per variable (full l/m extent). 
+[[38;2;128;05;128m2026-12-30 21:46:35,825[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 3: 147 samples lie beyond the uv grid (|u| < 6102, |v| < 6102 wavelengths with the cell 7.27221e-05 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-30 21:46:36,479[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 2: 67 samples lie beyond the uv grid (|u| < 6102, |v| < 6102 wavelengths with the cell 7.27221e-05 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-30 21:46:37,150[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 1: 25 samples lie beyond the uv grid (|u| < 6102, |v| < 6102 wavelengths with the cell 7.27221e-05 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-30 21:46:37,812[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 0: 2 samples lie beyond the uv grid (|u| < 6102, |v| < 6102 wavelengths with the cell 7.27221e-05 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-30 21:46:38,377[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 5.094  (99.5%)
+    create empty image xds        0.002  (0%)
+    determine chunks + parallel coords    0.001  (0%)
+    open processing set           0.040  (1%)
+    interpolate data coords       0.000  (0%)
+    add lazy input data           0.000  (0%)
+    input preflight               0.006  (0%)
+    check target restoring beam    2.236  (44%)
+    write empty image to disk     0.090  (2%)
+    create empty data vars on disk    0.031  (1%)
+    create map/reduce graph       0.001  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.005  (0%)
+    compute dask graph            2.673  (52%)
+    write find_continuum first round    0.000  (0%)
+    drain find_continuum moments    0.000  (0%)
+    consolidate metadata          0.010  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      5.119
+ sum of phases above           5.094  (99.5% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-30 21:46:38,387[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m AstroVIPER node-task timing over the 4 frequency chunks (seconds)
+                                                                         mean  median   max  total
+phase                                        step                                                 
+PREPARATION (once per chunk)                 phase total                0.024   0.024 0.027  0.098
+                                             imaging weights            0.001   0.001 0.001  0.004
+                                             gcf kernel                 0.000   0.000 0.000  0.000
+                                             vis mask                   0.000   0.000 0.000  0.001
+                                             uv-sampling grid (PSF)     0.003   0.003 0.003  0.010
+                                             fft normalize (PSF)        0.002   0.002 0.002  0.009
+                                             primary beam               0.001   0.001 0.001  0.004
+                                             pol transform              0.001   0.001 0.001  0.003
+                                             psf gaussian fit           0.015   0.015 0.017  0.061
+                                             (unaccounted)              0.001   0.001 0.001  0.006
+RESIDUAL UPDATE (summed over imaging cycles) phase total                0.045   0.045 0.046  0.181
+                                             gcf kernel                 0.000   0.000 0.000  0.001
+                                             pol transform              0.009   0.009 0.010  0.038
+                                             degrid (model->vis)        0.004   0.004 0.004  0.017
+                                             fft (degrid)               0.004   0.004 0.004  0.017
+                                             residual vis (obs-model)   0.002   0.002 0.002  0.007
+                                             vis mask                   0.001   0.001 0.001  0.002
+                                             vis grid (vis->image)      0.013   0.013 0.013  0.053
+                                             fft (grid)                 0.008   0.008 0.008  0.032
+                                             (unaccounted)              0.003   0.003 0.003  0.012
+AUTO MASK (summed over residual updates)     phase total                0.000   0.000 0.000  0.000
+STOP TEST (summed over residual updates)     phase total                0.010   0.010 0.010  0.039
+MODEL UPDATE (summed over imaging cycles)    phase total                0.013   0.013 0.013  0.053
+                                             cycle control              0.000   0.000 0.000  0.001
+                                             make mask                  0.006   0.006 0.006  0.025
+                                             deconvolve                 0.004   0.004 0.004  0.016
+                                             convergence / merge        0.000   0.000 0.000  0.001
+                                             (unaccounted)              0.003   0.003 0.003  0.011
+RESTORE                                      phase total                0.012   0.012 0.012  0.048
+PRIMARY-BEAM CORRECTION                      phase total                0.004   0.004 0.004  0.015
+NODE I/O                                     phase total                0.020   0.020 0.020  0.079
+                                             make empty image           0.002   0.003 0.003  0.010
+                                             load visibilities          0.003   0.003 0.003  0.010
+                                             channel loop bookkeeping   0.003   0.003 0.003  0.012
+                                             image statistics           0.007   0.007 0.007  0.028
+                                             find_continuum first round 0.000   0.000 0.000  0.000
+                                             write image                0.005   0.005 0.005  0.019
+TASK TOTAL                                   T_image_cube_task          0.136   0.136 0.139  0.545
+                                             (outside the phases)       0.008   0.008 0.008  0.032 
