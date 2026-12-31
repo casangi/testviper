@@ -1,0 +1,328 @@
+[[38;2;128;05;128m2026-12-31 11:35:26,666[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m simulate_processing_set: 4 times x 28 baselines x 24 channels x 2 polarizations in 1 x 2 chunks. 
+[[38;2;128;05;128m2026-12-31 11:35:27,969[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ simulate_processing_set timing
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 1.316  (100.0%)
+    build coordinates + MSv4 metadata    0.014  (1%)
+    determine chunks + parallel coords    0.000  (0%)
+    create empty MSv4 on disk     0.198  (15%)
+    interpolate data coords       0.000  (0%)
+    create map/reduce graph       0.000  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.002  (0%)
+    compute dask graph            1.008  (77%)
+    consolidate metadata + schema check    0.093  (7%)
+
+----------------------------------------------------------------
+ TOTAL (T_total)               1.316
+ sum of phases above           1.316  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:35:27,972[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m simulate_processing_set node-task timing over the 2 (time, frequency) chunks (seconds)
+                 mean  median   max  total
+node task step                            
+T_uvw           0.019   0.019 0.020  0.037
+T_beams         0.006   0.006 0.006  0.013
+T_visibilities  0.004   0.004 0.008  0.009
+T_noise         0.000   0.000 0.001  0.001
+T_write         0.242   0.242 0.480  0.484
+T_simulate_task 0.273   0.273 0.517  0.547 
+[[38;2;128;05;128m2026-12-31 11:35:28,284[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Number of frequency chunks ... : 3 
+[[38;2;128;05;128m2026-12-31 11:35:28,399[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m Parallelism and output-image layout:
+  mapping parallelism (n_mapping_parallelism): 3 node tasks, one per frequency chunk of ~16 channel(s). For cube imaging the mapping parallelism is always on frequency.
+  sharding (image_sharding): none; one file per written Zarr chunk.
+  chunking (image_chunking): {'frequency': 1, 'l': 32, 'm': 32}; each node task writes every finished on-disk frequency chunk as soon as its channels are imaged, split along the listed dimensions (unlisted dimensions stay unchunked). 
+[[38;2;128;05;128m2026-12-31 11:35:32,651[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 1: 24 samples lie beyond the uv grid (|u| < 2288.25, |v| < 2288.25 wavelengths with the cell 0.000193925 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-31 11:35:33,454[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m node task 2: 48 samples lie beyond the uv grid (|u| < 2288.25, |v| < 2288.25 wavelengths with the cell 0.000193925 rad, the padded grid (80, 80) and the kernel support 9) and are left out of the image and the point spread function; a smaller cell keeps them. 
+[[38;2;128;05;128m2026-12-31 11:35:34,013[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ AstroVIPER distributed-application timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 5.822  (99.2%)
+    create empty image xds        0.002  (0%)
+    determine chunks + parallel coords    0.001  (0%)
+    open processing set           0.093  (2%)
+    interpolate data coords       0.001  (0%)
+    add lazy input data           0.000  (0%)
+    input preflight               0.019  (0%)
+    check target restoring beam    0.000  (0%)
+    write empty image to disk     0.040  (1%)
+    create empty data vars on disk    0.053  (1%)
+    create map/reduce graph       0.001  (0%)
+    get compute resources         0.000  (0%)
+    generate dask graph           0.006  (0%)
+    compute dask graph            5.548  (95%)
+    write find_continuum first round    0.030  (1%)
+    drain find_continuum moments    0.013  (0%)
+    consolidate metadata          0.014  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      5.868
+ sum of phases above           5.822  (99.2% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:35:34,024[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m AstroVIPER node-task timing over the 3 frequency chunks (seconds)
+                                                                         mean  median   max  total
+phase                                        step                                                 
+PREPARATION (once per chunk)                 phase total                2.090   2.263 2.302  6.271
+                                             imaging weights            0.025   0.025 0.025  0.074
+                                             gcf kernel                 0.002   0.002 0.002  0.005
+                                             vis mask                   0.004   0.004 0.004  0.011
+                                             uv-sampling grid (PSF)     0.107   0.113 0.115  0.322
+                                             fft normalize (PSF)        0.117   0.121 0.124  0.352
+                                             primary beam               0.596   0.770 0.886  1.788
+                                             pol transform              0.033   0.036 0.042  0.098
+                                             psf gaussian fit           1.062   1.084 1.147  3.186
+                                             (unaccounted)              0.145   0.136 0.177  0.435
+RESIDUAL UPDATE (summed over imaging cycles) phase total                0.421   0.418 0.463  1.264
+                                             gcf kernel                 0.002   0.002 0.002  0.006
+                                             pol transform              0.067   0.069 0.072  0.202
+                                             degrid (model->vis)        0.000   0.000 0.000  0.000
+                                             fft (degrid)               0.000   0.000 0.000  0.000
+                                             residual vis (obs-model)   0.000   0.000 0.000  0.000
+                                             vis mask                   0.005   0.005 0.005  0.014
+                                             vis grid (vis->image)      0.128   0.128 0.142  0.384
+                                             fft (grid)                 0.118   0.117 0.129  0.353
+                                             (unaccounted)              0.102   0.107 0.114  0.305
+AUTO MASK (summed over residual updates)     phase total                0.000   0.000 0.000  0.000
+STOP TEST (summed over residual updates)     phase total                0.108   0.103 0.126  0.324
+MODEL UPDATE (summed over imaging cycles)    phase total                0.000   0.000 0.000  0.000
+                                             cycle control              0.000   0.000 0.000  0.000
+                                             convergence / merge        0.000   0.000 0.000  0.000
+                                             (unaccounted)              0.000   0.000 0.000  0.000
+RESTORE                                      phase total                0.000   0.000 0.000  0.000
+PRIMARY-BEAM CORRECTION                      phase total                0.146   0.149 0.159  0.438
+NODE I/O                                     phase total                1.330   1.102 1.899  3.991
+                                             make empty image           0.003   0.003 0.003  0.008
+                                             load visibilities          0.027   0.025 0.048  0.081
+                                             channel loop bookkeeping   0.064   0.067 0.070  0.192
+                                             image statistics           0.107   0.104 0.114  0.322
+                                             find_continuum first round 0.951   0.681 1.533  2.854
+                                             write image                0.178   0.179 0.187  0.533
+TASK TOTAL                                   T_image_cube_task          4.290   4.243 5.046 12.870
+                                             (outside the phases)       0.194   0.179 0.228  0.581 
+[[38;2;128;05;128m2026-12-31 11:35:49,431[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread 
+[[38;2;128;05;128m2026-12-31 11:35:49,431[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread 
+[[38;2;128;05;128m2026-12-31 11:35:49,768[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread 
+[[38;2;128;05;128m2026-12-31 11:35:51,280[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 16.852  (100.0%)
+    open and check the image      0.013  (0%)
+    register the cubes, parallel coords    0.028  (0%)
+    create map/reduce graphs (all passes)    0.003  (0%)
+    generate dask graphs (all passes)    0.023  (0%)
+    compute dask graphs (all passes)   14.357  (85%)
+    findContinuum between the passes    2.428  (14%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)     16.852
+ sum of phases above          16.852  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:35:51,281[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+NODE TASK (one chunk of one pass): 9.530  (100.0%)
+    load the chunk                5.507  (58%)
+    reductions                    4.023  (42%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    9.530
+ sum of phases above           9.530  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:36:06,264[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread 
+[[38;2;128;05;128m2026-12-31 11:36:06,264[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread 
+[[38;2;128;05;128m2026-12-31 11:36:06,602[0m] [38;2;255;160;0m WARNING[0m[38;2;112;128;144m      client: [0m WARNING: Fractional spread of frequency coverage is small (0.083 < 0.330) = LowSpread 
+[[38;2;128;05;128m2026-12-31 11:36:08,107[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 16.823  (100.0%)
+    open and check the image      0.014  (0%)
+    register the cubes, parallel coords    0.027  (0%)
+    create map/reduce graphs (all passes)    0.003  (0%)
+    generate dask graphs (all passes)    0.023  (0%)
+    compute dask graphs (all passes)   14.316  (85%)
+    findContinuum between the passes    2.441  (15%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)     16.823
+ sum of phases above          16.823  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:36:08,108[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+NODE TASK (one chunk of one pass): 9.478  (100.0%)
+    load the chunk                4.513  (48%)
+    reductions                    4.965  (52%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    9.478
+ sum of phases above           9.478  (100.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:36:09,904[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 0 (first round: primary-beam masks, per-channel rows, moments): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:10,914[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 1 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:12,422[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 2 (moments of the selection, noise of its channels): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:13,431[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 3 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:14,451[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 4 (moments of the selection): 1 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:15,956[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 5 (moments of the selection): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:15,996[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum_ultra timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 7.858  (99.7%)
+    open and check the spectral window    0.029  (0%)
+    settings                      0.013  (0%)
+    first-round store and rows    0.038  (0%)
+    layout and memory plan        0.005  (0%)
+    create map/reduce graphs (all passes)    0.041  (1%)
+    generate dask graphs (all passes)    0.011  (0%)
+    compute dask graphs (all passes)    7.639  (97%)
+    read primary-beam planes      0.002  (0%)
+    read the maps of the passes    0.004  (0%)
+    write the regions of the passes    0.031  (0%)
+    first-round maps and joint mask    0.004  (0%)
+    spectra                       0.002  (0%)
+    channel selection             0.002  (0%)
+    selection maps and statistics    0.004  (0%)
+    decisions of the rounds       0.000  (0%)
+    products                      0.000  (0%)
+    write the joint mask          0.032  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      7.882
+ sum of phases above           7.858  (99.7% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:36:15,997[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum_ultra node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+FREQUENCY TASK (one chunk of one pass): 2.503  (80.3%)
+    wait for the reads            0.914  (37%)
+    masks                         0.017  (1%)
+    moments                       0.015  (1%)
+    spectra                       0.010  (0%)
+    noise                         0.004  (0%)
+    first round                   0.511  (20%)
+    write the moment partials     1.032  (41%)
+
+MERGE TASK (one tile of the maps of one pass): 0.023  (0.7%)
+    read the partials             0.002  (11%)
+    merge                         0.000  (1%)
+    write the maps                0.020  (88%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    3.116
+ sum of phases above           2.526  (81.1% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:36:17,783[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 0 (first round: primary-beam masks, per-channel rows, moments): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:18,830[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 1 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:20,350[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 2 (moments of the selection, noise of its channels): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:21,390[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 3 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:22,399[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 4 (moments of the selection): 1 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:23,958[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 5 (moments of the selection): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:23,998[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum_ultra timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 7.971  (99.7%)
+    open and check the spectral window    0.029  (0%)
+    settings                      0.013  (0%)
+    first-round store and rows    0.038  (0%)
+    layout and memory plan        0.005  (0%)
+    create map/reduce graphs (all passes)    0.040  (1%)
+    generate dask graphs (all passes)    0.011  (0%)
+    compute dask graphs (all passes)    7.755  (97%)
+    read primary-beam planes      0.002  (0%)
+    read the maps of the passes    0.004  (0%)
+    write the regions of the passes    0.030  (0%)
+    first-round maps and joint mask    0.004  (0%)
+    spectra                       0.002  (0%)
+    channel selection             0.002  (0%)
+    selection maps and statistics    0.004  (0%)
+    decisions of the rounds       0.001  (0%)
+    products                      0.000  (0%)
+    write the joint mask          0.032  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      7.995
+ sum of phases above           7.971  (99.7% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:36:23,999[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum_ultra node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+FREQUENCY TASK (one chunk of one pass): 3.043  (95.2%)
+    wait for the reads            1.960  (64%)
+    masks                         0.021  (1%)
+    moments                       0.011  (0%)
+    spectra                       0.011  (0%)
+    noise                         0.004  (0%)
+    first round                   0.016  (1%)
+    write the moment partials     1.021  (34%)
+
+MERGE TASK (one tile of the maps of one pass): 0.023  (0.7%)
+    read the partials             0.002  (11%)
+    merge                         0.000  (1%)
+    write the maps                0.020  (88%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    3.195
+ sum of phases above           3.066  (96.0% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:36:25,111[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 0 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:26,640[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 1 (moments of the selection, noise of its channels): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:27,703[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 2 (mean spectrum): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:28,712[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 3 (moments of the selection): 1 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:30,204[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m find_continuum_ultra pass 4 (moments of the selection): 2 of 2 frequency tasks, 1 planes per batch, 1.50 of 2.40 GiB per task 
+[[38;2;128;05;128m2026-12-31 11:36:30,243[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum_ultra timing (driver, seconds)
+================================================================
+
+DISTRIBUTED APPLICATION (driver): 6.210  (99.6%)
+    open and check the spectral window    0.029  (0%)
+    settings                      0.013  (0%)
+    first-round store and rows    0.016  (0%)
+    layout and memory plan        0.005  (0%)
+    create map/reduce graphs (all passes)    0.032  (1%)
+    generate dask graphs (all passes)    0.009  (0%)
+    compute dask graphs (all passes)    6.024  (97%)
+    read primary-beam planes      0.002  (0%)
+    read the maps of the passes    0.003  (0%)
+    write the regions of the passes    0.032  (1%)
+    first-round maps and joint mask    0.004  (0%)
+    spectra                       0.002  (0%)
+    channel selection             0.002  (0%)
+    selection maps and statistics    0.004  (0%)
+    decisions of the rounds       0.000  (0%)
+    products                      0.000  (0%)
+    write the joint mask          0.031  (0%)
+
+----------------------------------------------------------------
+ TOTAL (driver wall time)      6.238
+ sum of phases above           6.210  (99.6% of total accounted)
+================================================================ 
+[[38;2;128;05;128m2026-12-31 11:36:30,244[0m] [38;2;50;50;205m    INFO[0m[38;2;112;128;144m      client: [0m ================================================================
+ find_continuum_ultra node-task timing: TOTAL over all tasks (seconds)
+================================================================
+
+FREQUENCY TASK (one chunk of one pass): 2.217  (94.5%)
+    wait for the reads            1.174  (53%)
+    masks                         0.013  (1%)
+    moments                       0.003  (0%)
+    spectra                       0.011  (1%)
+    noise                         0.003  (0%)
+    first round                   0.000  (0%)
+    write the moment partials     1.013  (46%)
+
+MERGE TASK (one tile of the maps of one pass): 0.016  (0.7%)
+    read the partials             0.002  (11%)
+    merge                         0.000  (1%)
+    write the maps                0.014  (88%)
+
+----------------------------------------------------------------
+ TOTAL (T_find_continuum_task)    2.345
+ sum of phases above           2.233  (95.2% of total accounted)
+================================================================ 
